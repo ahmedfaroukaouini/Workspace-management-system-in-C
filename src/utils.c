@@ -96,8 +96,9 @@ void charger_salles(const char* path, salle** tableau_salles) {
     cJSON* equipements = cJSON_GetObjectItemCaseSensitive(item, "equipements");
     cJSON* statut = cJSON_GetObjectItemCaseSensitive(item, "statut");
 
-    // vérificatin des erreurs et remplissage du tableau_salles
+    // vérificatin des erreurs et remplissage du tableau_salles   nom->valuestring === (*nom).valuestring
     if (cJSON_IsString(nom) && nom->valuestring){
+      // (*tableau_salles)[i].nom = nom->valuestring;   ch = "",  "bonjour", strncpy(ch, "bonjour", 2), ch =  "bo"
       strncpy((*tableau_salles)[i].nom, nom->valuestring,sizeof((*tableau_salles)[i].nom)-1);
       (*tableau_salles)[i].nom[sizeof((*tableau_salles)[i].nom) - 1] = '\0';
     }
@@ -158,4 +159,6 @@ bool verifier_capacite(const char* nom_salle, int nb_guest, salle* salles) {
   }
   return test;
 }
+
+// fonction qui vérifie si'il y a chevauchement de reservations
 

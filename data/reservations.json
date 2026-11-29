@@ -1,19 +1,102 @@
-{
-	"id_reservation":	1,
-	"nom_client":	"amine",
-	"salle":	"AVICENNE",
-	"date_debut":	"15-03-2017",
-	"date_fin":	"16-03-2017",
-	"nb_personnes":	25,
-	"tarif":	1520,
-	"statut":	1
-}{
-	"id_reservation":	1,
-	"nom_client":	"ahmed",
-	"salle":	"AVICENNE",
-	"date_debut":	"15-03-2017",
-	"date_fin":	"16-03-2017",
-	"nb_personnes":	25,
-	"tarif":	1520,
-	"statut":	1
-}
+[
+  {
+    "id_reservation": 1,
+    "nom_client": "Amine Ben Ali",
+    "nom_salle_reservation": "Salle Pythagore",
+    "date_debut": "15-03-2026 09:00:00",
+    "date_fin": "15-03-2026 12:00:00",
+    "nb_personnes": 45,
+    "tarif": 397.5,
+    "statut": 2
+  },
+  {
+    "id_reservation": 2,
+    "nom_client": "Salma Trabelsi",
+    "nom_salle_reservation": "Salle Euclide",
+    "date_debut": "20-04-2026 14:00:00",
+    "date_fin": "20-04-2026 18:00:00",
+    "nb_personnes": 120,
+    "tarif": 680.0,
+    "statut": 2
+  },
+  {
+    "id_reservation": 3,
+    "nom_client": "Youssef Gharbi",
+    "nom_salle_reservation": "Salle Gauss",
+    "date_debut": "10-05-2026 08:30:00",
+    "date_fin": "10-05-2026 11:30:00",
+    "nb_personnes": 30,
+    "tarif": 240.0,
+    "statut": 2
+  },
+  {
+    "id_reservation": 4,
+    "nom_client": "Ines Mansouri",
+    "nom_salle_reservation": "Salle Euler",
+    "date_debut": "05-06-2026 13:00:00",
+    "date_fin": "05-06-2026 17:00:00",
+    "nb_personnes": 85,
+    "tarif": 520.0,
+    "statut": 2
+  },
+  {
+    "id_reservation": 5,
+    "nom_client": "Mehdi Khelifi",
+    "nom_salle_reservation": "Salle Maryam Mirzakhani",
+    "date_debut": "18-07-2026 10:00:00",
+    "date_fin": "18-07-2026 15:00:00",
+    "nb_personnes": 60,
+    "tarif": 575.0,
+    "statut": 2
+  },
+  {
+    "id_reservation": 6,
+    "nom_client": "Nourhene Mejri",
+    "nom_salle_reservation": "Salle Terence Tao",
+    "date_debut": "12-09-2026 09:00:00",
+    "date_fin": "12-09-2026 13:00:00",
+    "nb_personnes": 95,
+    "tarif": 640.0,
+    "statut": 2
+  },
+  {
+    "id_reservation": 7,
+    "nom_client": "Karim Bouazizi",
+    "nom_salle_reservation": "Salle Riemann",
+    "date_debut": "25-11-2026 08:00:00",
+    "date_fin": "25-11-2026 12:00:00",
+    "nb_personnes": 40,
+    "tarif": 340.0,
+    "statut": 1
+  },
+  {
+    "id_reservation": 8,
+    "nom_client": "Leila Jemli",
+    "nom_salle_reservation": "Salle Fourier",
+    "date_debut": "25-11-2026 14:00:00",
+    "date_fin": "25-11-2026 18:00:00",
+    "nb_personnes": 70,
+    "tarif": 480.0,
+    "statut": 1
+  },
+  {
+    "id_reservation": 9,
+    "nom_client": "Adem Saidi",
+    "nom_salle_reservation": "Salle Poincaré",
+    "date_debut": "03-12-2026 09:30:00",
+    "date_fin": "03-12-2026 12:30:00",
+    "nb_personnes": 55,
+    "tarif": 360.0,
+    "statut": 1
+  },
+  {
+    "id_reservation": 10,
+    "nom_client": "Mariem Chaabane",
+    "nom_salle_reservation": "Salle Laplace",
+    "date_debut": "14-12-2026 15:00:00",
+    "date_fin": "14-12-2026 19:00:00",
+    "nb_personnes": 110,
+    "tarif": 720.0,
+    "statut": 1
+  }
+]

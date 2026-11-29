@@ -42,7 +42,7 @@ int main() {
 */ 
   verifier_disponible(salles);
   bool test;
-  test = verifier_capacite("Salle Gottfried Wilhelm Leibniz", 50, salles);
+  test = verifier_capacite("Salle Leibniz", 50, salles);
   printf("%b", test);
   free(salles);
 

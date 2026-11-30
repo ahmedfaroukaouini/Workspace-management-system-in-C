@@ -63,7 +63,9 @@ bool verifier_chevauchement_reservations(const reservation* resv, const reservat
 ///static time_t date_vers_timestamp(date d) ;
 int calculer_tarif(reservation *resv, const salle *tableau_salles, int nb_salles) ;
 
-
+int generer_facture(int id_reservation,
+                    const reservation *reservations, int nb_reservations,
+                    const salle *salles, int nb_salles); 
 
 
 

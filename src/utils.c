@@ -346,3 +346,103 @@ int calculer_tarif(reservation *resv, const salle *tableau_salles, int nb_salles
     resv->tarif = (float)(duree_heures * tableau_salles[i].tarif_horaire);
     return 0;
 }
+
+
+// fonction pour générer une facture pour une réservation donnée sous la forme d'un ficher texte 
+int generer_facture(int id_reservation,
+                    const reservation *reservations, int nb_reservations,
+                    const salle *salles, int nb_salles) {
+    if (!reservations || nb_reservations <= 0) {
+        fprintf(stderr, "Erreur : aucune reservation disponible.\n");
+        return -1;
+    }
+
+    // Rechercher la réservation correspondante
+    int idx_res = -1;
+    for (int i = 0; i < nb_reservations; i++) {
+        if (reservations[i].id_reservation == id_reservation) {
+            idx_res = i;
+            break;
+        }
+    }
+
+    if (idx_res == -1) {
+        fprintf(stderr, "Erreur : reservation #%d introuvable.\n", id_reservation);
+        return -1;
+    }
+
+    reservation r = reservations[idx_res];
+
+    // Rechercher la salle associée pour récupérer son tarif horaire et ses équipements
+    float tarif_horaire = 0.0f;
+    const char *equipements = "Non specifies";
+    if (salles && nb_salles > 0) {
+        for (int j = 0; j < nb_salles; j++) {
+            if (strcmp(r.nom_salle_reservation, salles[j].nom) == 0) {
+                tarif_horaire = salles[j].tarif_horaire;
+                equipements = salles[j].equipements;
+                break;
+
+
+            }
+        
+        }
+    }
+
+    //  Calculer la durée en heures
+    double duree = difftime(date_vers_timestamp(r.date_fin),
+                            date_vers_timestamp(r.date_debut)) / 3600.0;
+
+    // Récupérer la date actuelle du système pour l'émission de la facture
+    time_t maintenant = time(NULL);
+    struct tm *ajd = localtime(&maintenant);
+
+    // Créer et remplir le fichier de facture
+    char nom_fichier[64];
+    snprintf(nom_fichier, sizeof(nom_fichier), "factures/facture_%d.txt", r.id_reservation);
+
+    FILE *fp = fopen(nom_fichier, "w");
+    if (!fp) {
+        perror("Erreur lors de la creation du fichier facture");
+        return -1;
+    }
+
+    float montant_ht = r.tarif;
+    float tva = montant_ht * 0.18f; 
+    float montant_ttc = montant_ht + tva;
+
+    fprintf(fp, "============================================================\n");
+    fprintf(fp, "                    FACTURE DE RESERVATION                  \n");
+    fprintf(fp, "============================================================\n");
+    fprintf(fp, "Facture N°      : FAC-%04d-%04d\n", ajd->tm_year + 1900, r.id_reservation);
+    fprintf(fp, "Date d'emission : %02d/%02d/%04d\n",
+            ajd->tm_mday, ajd->tm_mon + 1, ajd->tm_year + 1900);
+    fprintf(fp, "Statut          : %s\n",
+            (r.statut_reservation == EN_COURS) ? "EN COURS" : "ACHEVEE");
+    fprintf(fp, "------------------------------------------------------------\n");
+    fprintf(fp, "CLIENT          : %s\n", r.nom_client);
+    fprintf(fp, "SALLE RESERVEE  : %s\n", r.nom_salle_reservation);
+    fprintf(fp, "EQUIPEMENTS     : %s\n", equipements);
+    fprintf(fp, "PARTICIPANTS    : %d personne(s)\n", r.nb_personnes);
+    fprintf(fp, "------------------------------------------------------------\n");
+    fprintf(fp, "Debut           : %02d-%02d-%04d a %02d:%02d\n",
+            r.date_debut.jour, r.date_debut.mois, r.date_debut.annee,
+            r.date_debut.heures, r.date_debut.minutes);
+    fprintf(fp, "Fin             : %02d-%02d-%04d a %02d:%02d\n",
+            r.date_fin.jour, r.date_fin.mois, r.date_fin.annee,
+            r.date_fin.heures, r.date_fin.minutes);
+    fprintf(fp, "Duree totale    : %.2f heure(s)\n", duree);
+    if (tarif_horaire > 0.0f) {
+        fprintf(fp, "Tarif horaire   : %.2f DT / h\n", tarif_horaire);
+    }
+    fprintf(fp, "============================================================\n");
+    fprintf(fp, "Montant HT      : %10.2f DT\n", montant_ht);
+    fprintf(fp, "TVA (19%%)       : %10.2f DT\n", tva);
+    fprintf(fp, "TOTAL TTC       : %10.2f DT\n", montant_ttc);
+    fprintf(fp, "============================================================\n");
+    fprintf(fp, "           Merci pour votre confiance !                     \n");
+
+    fclose(fp);
+    printf("Facture generee avec succes : %s\n", nom_fichier);
+    return 0;
+}

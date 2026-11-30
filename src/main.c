@@ -54,7 +54,7 @@ int main() {
   printf("%d", nb_reservations);
   calculer_tarif(&reservations[0],salles,nb_salles);
   printf("%f", reservations[0].tarif);
- 
+  generer_facture(3, reservations, nb_reservations, salles, nb_salles); 
   free(salles);
   free(reservations);
 

@@ -160,5 +160,113 @@ bool verifier_capacite(const char* nom_salle, int nb_guest, salle* salles) {
   return test;
 }
 
-// fonction qui vérifie si'il y a chevauchement de reservations
+
+// fonction pour remplir une case date dans un tableau de réservations à partir d'une chain de la forme "DD-MM-YYYY hh:mm:ss"
+int parse_date(const char *str, date *d) {
+    int mois_temp;
+
+    int parsed = sscanf(str, "%d-%d-%d %d:%d:%d",
+                        &d->jour, &mois_temp, &d->annee,
+                        &d->heures, &d->minutes, &d->secondes);
+
+    if (parsed != 6 || mois_temp < JANVIER || mois_temp > DECEMBRE) {
+        return 0; // Invalid format or out-of-range month
+    }
+
+    d->mois = (enum mois)mois_temp;
+    return 1; // Success
+}
+
+
+
+// fonction qui charge les réservations dans un tableau dynamique 
+void charger_reservations(const char* path, reservation** tableau_reservations){
+
+  char* json_raw_data = read_data(path);
+  if (!json_raw_data) perror("error reading json");
+
+  cJSON* root = cJSON_Parse(json_raw_data);
+
+  free(json_raw_data);
+
+  if (!root || !cJSON_IsArray(root)){
+    fprintf(stderr, "Erreur de parsing JSON ou le format n'est pas un tableau.\n");
+    if (root) cJSON_Delete(root);
+  }
+  
+  int nb_reservations= cJSON_GetArraySize(root);
+  
+  *tableau_reservations = (reservation*)malloc(nb_reservations * sizeof(reservation));
+  
+  if (!*tableau_reservations) {
+    cJSON_Delete(root);
+  }
+  
+
+  for (int i = 0; i < nb_reservations ; i++) {
+    cJSON* item = cJSON_GetArrayItem(root, i);
+    cJSON* id_reservation = cJSON_GetObjectItemCaseSensitive(item, "id_reservation");
+    cJSON* nom_client = cJSON_GetObjectItemCaseSensitive(item, "nom_client");
+    cJSON* nom_salle_reservation = cJSON_GetObjectItemCaseSensitive(item, "nom_salle_reservation");
+    cJSON* date_debut = cJSON_GetObjectItemCaseSensitive(item, "date_debut");
+    cJSON* date_fin = cJSON_GetObjectItemCaseSensitive(item, "date_fin");
+    cJSON* nb_personnes = cJSON_GetObjectItemCaseSensitive(item, "nb_personnes");
+    cJSON* tarif = cJSON_GetObjectItemCaseSensitive(item, "tarif");
+    cJSON* statut_reservation = cJSON_GetObjectItemCaseSensitive(item, "statut_reservation");
+    
+  
+    // vérificatin des erreurs et remplissage du tableau_salles   nom->valuestring === (*nom).valuestring
+    if (cJSON_IsNumber(id_reservation) && id_reservation->valueint){
+      // (*tableau_salles)[i].nom = nom->valuestring;   ch = "",  "bonjour", strncpy(ch, "bonjour", 2), ch =  "bo"
+      (*tableau_reservations)[i].id_reservation = id_reservation->valueint;
+
+    }
+
+    if (cJSON_IsString(nom_client) && nom_client->valuestring) {
+      strncpy((*tableau_reservations)[i].nom_client, nom_client->valuestring, sizeof((*tableau_reservations)[i].nom_client) -1);
+      (*tableau_reservations)[i].nom_client[sizeof((*tableau_reservations)[i].nom_client) - 1] = '\0';
+    }
+
+    if (cJSON_IsString(nom_salle_reservation) && nom_salle_reservation->valuestring) {
+      strncpy((*tableau_reservations)[i].nom_salle_reservation, nom_salle_reservation->valuestring, sizeof((*tableau_reservations)[i].nom_salle_reservation) -1);
+      (*tableau_reservations)[i].nom_salle_reservation[sizeof((*tableau_reservations)[i].nom_salle_reservation) - 1] = '\0';
+    }
+
+
+    if (cJSON_IsString(date_debut) && date_debut->valuestring) {
+      parse_date(date_debut->valuestring, &(*tableau_reservations)[i].date_debut );
+    }
+
+    if (cJSON_IsString(date_fin) && date_fin->valuestring) {
+      parse_date(date_fin->valuestring, &(*tableau_reservations)[i].date_fin );
+    }
+
+     if (cJSON_IsNumber(nb_personnes) && nb_personnes->valueint){
+      // (*tableau_salles)[i].nom = nom->valuestring;   ch = "",  "bonjour", strncpy(ch, "bonjour", 2), ch =  "bo"
+      (*tableau_reservations)[i].nb_personnes = nb_personnes->valueint;
+
+    }
+    if (cJSON_IsNumber(tarif) && tarif->valuedouble){
+      // (*tableau_salles)[i].nom = nom->valuestring;   ch = "",  "bonjour", strncpy(ch, "bonjour", 2), ch =  "bo"
+      (*tableau_reservations)[i].tarif = tarif->valuedouble;
+
+    }
+    
+    if (cJSON_IsNumber(statut_reservation) && statut_reservation->valueint){
+      // (*tableau_salles)[i].nom = nom->valuestring;   ch = "",  "bonjour", strncpy(ch, "bonjour", 2), ch =  "bo"
+      (*tableau_reservations)[i].statut_reservation = statut_reservation->valueint;
+
+    }
+
+
+
+   
+
+    
+  }
+
+cJSON_Delete(root);
+
+}
+
 

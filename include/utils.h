@@ -33,7 +33,7 @@ typedef struct {
 
 } salle ;
 
-
+ // 8624
 
 typedef struct {
 
@@ -54,7 +54,7 @@ char* read_data(const char* path);
 void charger_salles(const char* path, salle** tableau_salles);
 void verifier_disponible(salle* salles);
 bool verifier_capacite(const char* nom_salle, int nb_guest, salle* salles);
-
-
+int parse_date(const char *str, date *d);
+void charger_reservations(const char* path, reservation** tableau_reservations);
 
 #endif

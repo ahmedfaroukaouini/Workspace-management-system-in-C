@@ -45,10 +45,12 @@ int main() {
   test = verifier_capacite("Salle Leibniz", 50, salles);
   printf("%b", test);
   free(salles);
+  
+  reservation* reservations;
+  charger_reservations("data/reservations.json", &reservations);
+  printf("%s\n", reservations[1].nom_salle_reservation);
 
-
-
-
+  free(reservations);
 
 
 }

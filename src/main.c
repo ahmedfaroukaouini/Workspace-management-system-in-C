@@ -30,7 +30,7 @@ int main() {
   R1.statut_reservation = EN_COURS;
   creer_reservation(R1.id_reservation, R1.nom_client, R1.nom_salle_reservation, R1.date_debut, R1.date_fin, R1.nb_personnes, R1.tarif, R1.statut_reservation);
 */
-
+  int nb_salles = 50;
   salle* salles;
   charger_salles("data/salles.json", &salles);
  /* 
@@ -44,12 +44,18 @@ int main() {
   bool test;
   test = verifier_capacite("Salle Leibniz", 50, salles);
   printf("%b", test);
-  free(salles);
   
   reservation* reservations;
-  charger_reservations("data/reservations.json", &reservations);
+  int nb_reservations;
+  nb_reservations = charger_reservations("data/reservations.json", &reservations);
   printf("%s\n", reservations[1].nom_salle_reservation);
+  printf("%d\n", reservations[1].date_fin.mois);
 
+  printf("%d", nb_reservations);
+  calculer_tarif(&reservations[0],salles,nb_salles);
+  printf("%f", reservations[0].tarif);
+ 
+  free(salles);
   free(reservations);
 
 

@@ -3,6 +3,7 @@
 #include <math.h>
 #include <string.h>
 #include <stdbool.h>
+#include <time.h>
 #include <cjson/cJSON.h>
 #include "../include/utils.h"
 
@@ -180,7 +181,7 @@ int parse_date(const char *str, date *d) {
 
 
 // fonction qui charge les réservations dans un tableau dynamique 
-void charger_reservations(const char* path, reservation** tableau_reservations){
+int charger_reservations(const char* path, reservation** tableau_reservations){
 
   char* json_raw_data = read_data(path);
   if (!json_raw_data) perror("error reading json");
@@ -257,16 +258,91 @@ void charger_reservations(const char* path, reservation** tableau_reservations){
       (*tableau_reservations)[i].statut_reservation = statut_reservation->valueint;
 
     }
-
-
-
    
-
-    
   }
 
 cJSON_Delete(root);
+return nb_reservations;
+}
+
+// fonction qui compare deux dates d1 et d2, retourne -1 si d1 < d2, 1 si d1 > d2 
+int comparer_dates(date d1, date d2) {
+    if (d1.annee != d2.annee)       return (d1.annee < d2.annee) ? -1 : 1; // retourne -1 si (d1.annee < d2.annee) est vrai, sinon elle retourne 1 
+    if (d1.mois != d2.mois)         return (d1.mois < d2.mois) ? -1 : 1;
+    if (d1.jour != d2.jour)         return (d1.jour < d2.jour) ? -1 : 1;
+    if (d1.heures != d2.heures)     return (d1.heures < d2.heures) ? -1 : 1;
+    if (d1.minutes != d2.minutes)   return (d1.minutes < d2.minutes) ? -1 : 1;
+    if (d1.secondes != d2.secondes) return (d1.secondes < d2.secondes) ? -1 : 1;
+    return 0; // retourne 0 si les deux dates sont egales 
+}
+
+bool verifier_chevauchement_dates(date De, date Fe, date Dn, date Fn){
+  if ((comparer_dates(De, Dn) == -1) && (comparer_dates(Fn, Fe) == -1)) return true;
+  if ((comparer_dates(Dn, De) == -1) && (comparer_dates(Fn, Fe) == -1)) return true;
+  if ((comparer_dates(De, Dn) == -1) && (comparer_dates(Fe, Fn) == -1)) return true;
+  if ((comparer_dates(Dn, De) == -1) && (comparer_dates(Fe, Fn) == -1)) return true;
+  return false;
 
 }
 
 
+
+// fonction qui vérifie si une réservation chevauche avec d'autres reservations
+bool verifier_chevauchement_reservations(const reservation* resv, const reservation* tableau_reservations, int nb_reservations) {
+  for (int i = 0; i<nb_reservations; i++){
+    if (strcmp(tableau_reservations[i].nom_salle_reservation, resv->nom_salle_reservation) && tableau_reservations[i].statut_reservation == 1) {
+      if (verifier_chevauchement_dates(tableau_reservations[i].date_debut, tableau_reservations[i].date_fin, resv->date_debut, resv->date_fin)) {
+        return true;
+      }
+    }  
+  }
+  
+  return false;
+
+}
+
+
+
+
+// Convertit une structure date en timestamp (secondes) pour calculer une durée exacte
+static time_t date_vers_timestamp(date d) {
+    struct tm t = {0};
+    t.tm_year  = d.annee - 1900;
+    t.tm_mon   = d.mois - 1;
+    t.tm_mday  = d.jour;
+    t.tm_hour  = d.heures;
+    t.tm_min   = d.minutes;
+    t.tm_sec   = d.secondes;
+    t.tm_isdst = -1;
+    return mktime(&t);
+}
+
+// Calcule et affecte automatiquement resv->tarif
+// Retourne 0 en cas de succès, -1 si la salle est introuvable ou les dates invalides
+int calculer_tarif(reservation *resv, const salle *tableau_salles, int nb_salles) {
+    if (!resv || !tableau_salles || nb_salles <= 0) {
+        return -1;
+    }
+
+    int i = 0;
+    while (i < nb_salles && strcmp(resv->nom_salle_reservation, tableau_salles[i].nom) != 0) {
+        i++;
+    }
+
+    if (i == nb_salles) {
+        fprintf(stderr, "Erreur : salle '%s' introuvable.\n", resv->nom_salle_reservation);
+        return -1;
+    }
+
+    time_t t_debut = date_vers_timestamp(resv->date_debut);
+    time_t t_fin   = date_vers_timestamp(resv->date_fin);
+    double duree_heures = difftime(t_fin, t_debut) / 3600.0;
+
+    if (duree_heures <= 0) {
+        fprintf(stderr, "Erreur : la date de fin doit etre posterieure a la date de debut.\n");
+        return -1;
+    }
+
+    resv->tarif = (float)(duree_heures * tableau_salles[i].tarif_horaire);
+    return 0;
+}

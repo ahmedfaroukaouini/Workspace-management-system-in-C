@@ -55,6 +55,18 @@ void charger_salles(const char* path, salle** tableau_salles);
 void verifier_disponible(salle* salles);
 bool verifier_capacite(const char* nom_salle, int nb_guest, salle* salles);
 int parse_date(const char *str, date *d);
-void charger_reservations(const char* path, reservation** tableau_reservations);
+int charger_reservations(const char* path, reservation** tableau_reservations);
+int comparer_dates(date d1, date d2);
+bool verifier_chevauchement_dates(date De, date Fe, date Dn, date Fn);
+bool verifier_chevauchement_reservations(const reservation* resv, const reservation* tableau_reservations, int nb_reservations);
+
+///static time_t date_vers_timestamp(date d) ;
+int calculer_tarif(reservation *resv, const salle *tableau_salles, int nb_salles) ;
+
+
+
+
+
+
 
 #endif

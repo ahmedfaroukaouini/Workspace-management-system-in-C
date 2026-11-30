@@ -15,7 +15,7 @@ typedef struct {
 typedef struct {
   
   int jour;
-  enum mois { JANVIER =  1, FEVRIER = 2, MARS = 3, AVRIL = 4, MAI = 5, JUIN = 6, JUILLET = 7, AOUT = 8, SEPTEMBRE = 9, OCTOBRE = 10, NOVEMBRE = 11, DECEMBRE = 12} mois;
+  enum mois  { JANVIER =  1, FEVRIER = 2, MARS = 3, AVRIL = 4, MAI = 5, JUIN = 6, JUILLET = 7, AOUT = 8, SEPTEMBRE = 9, OCTOBRE = 10, NOVEMBRE = 11, DECEMBRE = 12} mois;
   int annee;
   int heures, minutes, secondes;
 
@@ -48,10 +48,24 @@ typedef struct {
 
 } reservation ;
 
+typedef struct {
+    char nom_salle[100];
+    int nb_reservations;
+    float ca_total;
+} stat_salle;
+
+int calculer_salles_populaires(const salle *salles, int nb_salles,
+                               const reservation *reservations, int nb_reservations,
+                               stat_salle **classement);
+
+void afficher_salles_populaires(const salle *salles, int nb_salles,
+                                const reservation *reservations, int nb_reservations,
+                                int top_n);
+
 int creer_reservation(int id_reservation, const char * const nom_client, const char * const nom_salle_reservation, date date_debut, date date_fin, int nb_personnes, float tarif, char statut);
 
 char* read_data(const char* path);
-void charger_salles(const char* path, salle** tableau_salles);
+int charger_salles(const char* path, salle** tableau_salles);
 void verifier_disponible(salle* salles);
 bool verifier_capacite(const char* nom_salle, int nb_guest, salle* salles);
 int parse_date(const char *str, date *d);
@@ -67,8 +81,13 @@ int generer_facture(int id_reservation,
                     const reservation *reservations, int nb_reservations,
                     const salle *salles, int nb_salles); 
 
+float calculer_ca_salle(const char *nom_salle, const reservation *reservations, int nb_reservations);
 
+void afficher_ca_par_salle(const salle *salles, int nb_salles, const reservation *reservations, int nb_reservations);
 
+int compter_reservations_par_mois(const reservation *tableau_reservations, int nb_reservations, int mois_cible, int annee); 
+
+void afficher_reservations_par_mois(const reservation *reservations, int nb_reservations, int annee);
 
 
 #endif

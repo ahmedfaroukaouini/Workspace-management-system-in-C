@@ -73,7 +73,7 @@ char* read_data(const char* path) {
 }
 
 // function that loads data from salles.json into an array 
-void charger_salles(const char* path, salle** tableau_salles) {
+int charger_salles(const char* path, salle** tableau_salles) {
   char* json_raw_data = read_data(path);
   if (!json_raw_data) perror("error reading json");
   cJSON* root = cJSON_Parse(json_raw_data);
@@ -125,7 +125,7 @@ void charger_salles(const char* path, salle** tableau_salles) {
 
     
   }
-
+  return nb_salles;
   cJSON_Delete(root);
     
 } 
@@ -405,7 +405,9 @@ int generer_facture(int id_reservation,
     if (!fp) {
         perror("Erreur lors de la creation du fichier facture");
         return -1;
-    }
+    
+
+  }
 
     float montant_ht = r.tarif;
     float tva = montant_ht * 0.18f; 
@@ -445,4 +447,189 @@ int generer_facture(int id_reservation,
     fclose(fp);
     printf("Facture generee avec succes : %s\n", nom_fichier);
     return 0;
+}
+
+// Retourne le chiffre d'affaires généré par une salle donnée
+float calculer_ca_salle(const char *nom_salle,
+                        const reservation *reservations, int nb_reservations) {
+    if (!nom_salle || !reservations || nb_reservations <= 0) {
+        return 0.0f;
+    }
+
+    float ca = 0.0f;
+    for (int i = 0; i < nb_reservations; i++) {
+        if (strcmp(reservations[i].nom_salle_reservation, nom_salle) == 0) {
+            ca += reservations[i].tarif;
+      
+        }
+    }
+
+  return ca;
+}
+
+// Affiche le chiffre d'affaires détaillé pour chaque salle et le total général
+void afficher_ca_par_salle(const salle *salles, int nb_salles,
+                           const reservation *reservations, int nb_reservations) {
+    if (!salles || nb_salles <= 0) {
+        printf("Aucune salle disponible.\n");
+        return;
+    }
+
+    float ca_total = 0.0f;
+
+    printf("====================================================================\n");
+    printf("%-30s | %-15s | %s\n", "SALLE", "RESERVATIONS", "CHIFFRE D'AFFAIRES");
+    printf("--------------------------------------------------------------------\n");
+
+    for (int i = 0; i < nb_salles; i++) {
+        int nb_res_salle = 0;
+        for (int j = 0; j < nb_reservations; j++) {
+            if (strcmp(reservations[j].nom_salle_reservation, salles[i].nom) == 0) {
+                nb_res_salle++;
+            }
+      }
+
+        float ca_salle = calculer_ca_salle(salles[i].nom, reservations, nb_reservations);
+        ca_total += ca_salle;
+
+        printf("%-30s | %15d | %12.2f DT\n", salles[i].nom, nb_res_salle, ca_salle);
+    
+ 
+  }
+
+    printf("====================================================================\n");
+    printf("%-30s | %-15s | %12.2f DT\n", "TOTAL GENERAL", "", ca_total);
+    printf("====================================================================\n");
+
+
+
+}
+
+
+
+// fonction qui compte le nombre de réservations par mois
+int compter_reservations_par_mois(const reservation *tableau_reservations, int nb_reservations,
+                                  int mois_cible, int annee) {
+    if (!tableau_reservations || nb_reservations <= 0 ||
+        mois_cible < JANVIER || mois_cible > DECEMBRE) {  // ici lorsque j'ai nommé la variable du mois " int mois ", il y a eu une confusion de noms car l'attriut mois existe déja, ce qui donne par suite une erreur de type dans la comparaison, renommer la variable a suffi pour résoudre cette erreur
+        return 0;
+    }
+
+    int compteur = 0;
+
+    for (int i = 0; i < nb_reservations; i++) {
+        if ((int)tableau_reservations[i].date_debut.mois == mois_cible &&
+            (annee <= 0 || tableau_reservations[i].date_debut.annee == annee)) {
+            compteur++;
+        }
+    }
+
+    return compteur;
+}
+
+
+// fonction qui affiche le nombre de reservations par mois
+void afficher_reservations_par_mois(const reservation *reservations, int nb_reservations,
+                                    int annee) {
+    const char *noms_mois[12] = {
+        "Janvier", "Fevrier", "Mars", "Avril", "Mai", "Juin",
+        "Juillet", "Aout", "Septembre", "Octobre", "Novembre", "Decembre"
+    };
+
+    int total_annuel = 0;
+
+    printf("==================================================\n");
+    if (annee > 0) {
+        printf("  NOMBRE DE RESERVATIONS PAR MOIS (%d)\n", annee);
+    } else {
+        printf("  NOMBRE DE RESERVATIONS PAR MOIS (TOUTES ANNEES)\n");
+    }
+    printf("==================================================\n");
+    printf("%-15s | %s\n", "MOIS", "NOMBRE DE RESERVATIONS");
+    printf("--------------------------------------------------\n");
+
+    for (int m = JANVIER; m <= DECEMBRE; m++) {
+        int nb = compter_reservations_par_mois(reservations, nb_reservations, m, annee);
+        total_annuel += nb;
+        printf("%-15s | %d reservation(s)\n", noms_mois[m - 1], nb);
+    }
+
+    printf("==================================================\n");
+    printf("%-15s | %d reservation(s)\n", "TOTAL", total_annuel);
+    printf("==================================================\n");
+}
+
+
+// Comparateur pour qsort : trie par nb_reservations décroissant, puis par ca_total décroissant
+static int comparer_popularite(const void *a, const void *b) {
+    const stat_salle *s1 = (const stat_salle *)a;
+    const stat_salle *s2 = (const stat_salle *)b;
+
+    if (s2->nb_reservations != s1->nb_reservations) {
+        return s2->nb_reservations - s1->nb_reservations;
+    }
+    if (s2->ca_total > s1->ca_total) return 1;
+    if (s2->ca_total < s1->ca_total) return -1;
+    return strcmp(s1->nom_salle, s2->nom_salle);
+}
+
+// Construit et trie le classement de toutes les salles (retourne nb_salles ou -1 si erreur)
+int calculer_salles_populaires(const salle *salles, int nb_salles,
+                               const reservation *reservations, int nb_reservations,
+                               stat_salle **classement) {
+    if (!salles || nb_salles <= 0 || !classement) {
+        return -1;
+    }
+
+    *classement = (stat_salle *)calloc((size_t)nb_salles, sizeof(stat_salle));
+    if (!*classement) {
+        return -1;
+    }
+
+    for (int i = 0; i < nb_salles; i++) {
+        strncpy((*classement)[i].nom_salle, salles[i].nom,
+                sizeof((*classement)[i].nom_salle) - 1);
+        (*classement)[i].nom_salle[sizeof((*classement)[i].nom_salle) - 1] = '\0';
+
+        for (int j = 0; j < nb_reservations; j++) {
+            if (strcmp(reservations[j].nom_salle_reservation, salles[i].nom) == 0) {
+                (*classement)[i].nb_reservations++;
+                (*classement)[i].ca_total += reservations[j].tarif;
+            }
+        }
+    }
+
+    qsort(*classement, (size_t)nb_salles, sizeof(stat_salle), comparer_popularite);
+    return nb_salles;
+}
+
+// Version console : affiche le Top N (passer top_n = 0 pour afficher toutes les salles)
+void afficher_salles_populaires(const salle *salles, int nb_salles,
+                                const reservation *reservations, int nb_reservations,
+                                int top_n) {
+    stat_salle *classement = NULL;
+    int total = calculer_salles_populaires(salles, nb_salles, reservations, nb_reservations, &classement);
+    if (total <= 0) {
+        printf("Aucune salle a classer.\n");
+        return;
+    }
+
+    int limite = (top_n > 0 && top_n < total) ? top_n : total;
+
+    printf("===========================================================================\n");
+    printf("  TOP %d DES SALLES LES PLUS POPULAIRES\n", limite);
+    printf("===========================================================================\n");
+    printf("%-6s | %-30s | %-15s | %s\n", "RANG", "SALLE", "RESERVATIONS", "CHIFFRE D'AFFAIRES");
+    printf("---------------------------------------------------------------------------\n");
+
+    for (int i = 0; i < limite; i++) {
+        printf("#%-5d | %-30.30s | %15d | %12.2f DT\n",
+               i + 1,
+               classement[i].nom_salle,
+               classement[i].nb_reservations,
+               classement[i].ca_total);
+    }
+
+    printf("===========================================================================\n");
+    free(classement);
 }

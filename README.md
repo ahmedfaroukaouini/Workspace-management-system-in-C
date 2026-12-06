@@ -28,9 +28,9 @@ Extras: three colour themes, live dashboard KPIs, search and filters, scrollable
 # Debian / Ubuntu
 sudo apt install build-essential libcjson-dev libncurses-dev
 
-make          # compiles src/main.c, src/ui.c, src/utils.c -> ./gestion_salles
-make run      # builds (if needed) and runs ./gestion_salles
-make clean    # removes object files and ./gestion_salles
+make          # compiles src/main.c, src/ui.c, src/utils.c -> ./main
+make run      # builds (if needed) and runs ./main
+make clean    # removes object files and ./main
 
 ```
 
@@ -48,6 +48,7 @@ Run it **from the project root**: the data files are opened with relative paths 
 
 ```
 .
+|-- build/
 |-- include/
 |   |-- ui.h                 Public UI entry point (ui_lancer)
 |   `-- utils.h              Data structures and business-logic prototypes

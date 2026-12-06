@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESERVA PRO — Line-by-Line C Code Atlas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-diamond">◆</span>
+        <div>
+          <div class="brand-title">RESERVA PRO <span class="badge-accent">C99 + ncurses + cJSON</span></div>
+          <div class="brand-sub">Minute-Detail Line-by-Line Code Atlas · 3,794 Lines Explained</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="file-tabs" id="file-tabs" aria-label="Source files">
+      <button class="file-tab active" data-file="overview">Architecture &amp; Maps</button>
+      <button class="file-tab" data-file="Makefile">Makefile <span class="tab-count">13</span></button>
+      <button class="file-tab" data-file="include/utils.h">include/utils.h <span class="tab-count">108</span></button>
+      <button class="file-tab" data-file="src/utils.c">src/utils.c <span class="tab-count">822</span></button>
+      <button class="file-tab" data-file="src/main.c">src/main.c <span class="tab-count">2,851</span></button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Search code, symbol, line, note (/)" autocomplete="off" />
+        <button id="clear-search" class="icon-btn" title="Clear search" hidden>&times;</button>
+      </div>
+      <div class="jump-wrap">
+        <input id="jump-input" type="number" min="1" placeholder="Line #" title="Jump to line number" />
+        <button id="jump-btn" class="btn-small">Go</button>
+      </div>
+      <button id="theme-toggle" class="btn-small" title="Toggle Dark/Light theme">Theme</button>
+    </div>
+  </header>
+
+  <div class="filter-bar" id="filter-bar" hidden>
+    <div class="filter-group">
+      <span class="filter-label">Tags:</span>
+      <button class="tag-filter active" data-tag="all">All Lines</button>
+      <button class="tag-filter" data-tag="memory">Memory &amp; Pointers</button>
+      <button class="tag-filter" data-tag="ncurses">ncurses UI</button>
+      <button class="tag-filter" data-tag="cjson">cJSON &amp; File I/O</button>
+      <button class="tag-filter" data-tag="math">Math &amp; OLS</button>
+      <button class="tag-filter" data-tag="validation">Validation &amp; Dates</button>
+      <button class="tag-filter" data-tag="gotcha">Edge Cases &amp; Audit</button>
+    </div>
+    <div class="filter-stats" id="filter-stats"></div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span id="sidebar-title">Sections &amp; Functions</span>
+        <span class="coverage-pill" id="coverage-pill">100% Covered</span>
+      </div>
+      <div class="sidebar-list" id="sidebar-list"></div>
+      <div class="sidebar-footer">
+        <div class="kbd-hints">
+          <span><kbd>/</kbd> Search</span>
+          <span><kbd>J</kbd>/<kbd>K</kbd> Step line</span>
+          <span><kbd>[</kbd>/<kbd>]</kbd> Section</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <!-- Dynamic view rendered by app.js -->
+    </main>
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden>
+    <div class="search-modal-card">
+      <div class="search-modal-header">
+        <span id="search-modal-title">Global Search Results</span>
+        <button id="close-search-modal" class="btn-small">Close (Esc)</button>
+      </div>
+      <div class="search-modal-body" id="search-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    window.CODE_DOCS = { files: {} };
+  </script>
+  <script src="data/makefile.js"></script>
+  <script src="data/utils_h.js"></script>
+  <script src="data/utils_c.js"></script>
+  <script src="data/main_c.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

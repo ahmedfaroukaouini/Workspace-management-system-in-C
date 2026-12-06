@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RESERVA PRO — Line-by-Line Code Explorer</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #1f2630;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-soft: rgba(88, 166, 255, 0.14);
+    --green: #3fb950;
+    --amber: #d29922;
+    --purple: #bc8cff;
+    --red: #f85149;
+    --code-bg: #0b0f14;
+    --row-hover: rgba(88, 166, 255, 0.07);
+    --kw: #ff7b72;
+    --type: #79c0ff;
+    --str: #a5d6ff;
+    --num: #79c0ff;
+    --fn: #d2a8ff;
+    --com: #8b949e;
+    --prep: #ffa657;
+  }
+
+  body.light {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --surface-2: #f0f3f6;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #656d76;
+    --accent: #0969da;
+    --accent-soft: rgba(9, 105, 218, 0.1);
+    --green: #1a7f37;
+    --amber: #9a6700;
+    --purple: #8250df;
+    --red: #cf222e;
+    --code-bg: #f8fafc;
+    --row-hover: rgba(9, 105, 218, 0.06);
+    --kw: #cf222e;
+    --type: #0550ae;
+    --str: #0a3069;
+    --num: #0550ae;
+    --fn: #8250df;
+    --com: #6e7781;
+    --prep: #bc4c00;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-top {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge-logo {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button, select, input[type="search"] {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.85rem;
+    font-family: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    font-weight: 600;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  button:hover {
+    border-color: var(--accent);
+  }
+
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .tabs-bar {
+    max-width: 1440px;
+    margin: 14px auto 0;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .tab-pill {
+    font-size: 0.72rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  main {
+    max-width: 1440px;
+    margin: 20px auto 60px;
+    padding: 0 24px;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .toolbar-left, .toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  input[type="search"] {
+    min-width: 260px;
+  }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .kpi-label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .kpi-val {
+    font-size: 1.55rem;
+    font-weight: 800;
+    margin: 4px 0;
+    color: var(--accent);
+  }
+
+  .kpi-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    color: var(--accent);
+  }
+
+  .card p, .card li {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .card ul {
+    padding-left: 18px;
+    margin: 8px 0 0;
+  }
+
+  .code-table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .section-banner {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--purple);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .section-banner:first-child {
+    border-top: none;
+  }
+
+  table.line-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table.line-table th {
+    text-align: left;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.line-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 0.88rem;
+  }
+
+  table.line-table tr:hover {
+    background: var(--row-hover);
+  }
+
+  col.col-ln { width: 68px; }
+  col.col-code { width: 46%; }
+  col.col-exp { width: auto; }
+
+  td.ln {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: right;
+    user-select: none;
+    border-right: 1px solid var(--border);
+    background: var(--code-bg);
+  }
+
+  td.code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    background: var(--code-bg);
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-right: 1px solid var(--border);
+  }
+
+  td.exp {
+    color: var(--text);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    vertical-align: middle;
+  }
+
+  .tok-kw { color: var(--kw); font-weight: 600; }
+  .tok-type { color: var(--type); }
+  .tok-str { color: var(--str); }
+  .tok-num { color: var(--num); }
+  .tok-fn { color: var(--fn); }
+  .tok-com { color: var(--com); font-style: italic; }
+  .tok-prep { color: var(--prep); }
+
+  .hidden { display: none !important; }
+
+  textarea.custom-code {
+    width: 100%;
+    min-height: 160px;
+    background: var(--code-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84rem;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 900px) {
+    col.col-code { width: 50%; }
+    input[type="search"] { min-width: 180px; }
+  }
+
+  @media print {
+    header, .toolbar, .actions { position: static; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <span class="badge-logo">C99 + NCURSES + CJSON</span>
+      <div>
+        <h1>RESERVA PRO — Workspace Management System</h1>
+        <div class="subtitle">Interactive Line-by-Line Code Walkthrough across Makefile, include/utils.h, src/utils.c &amp; src/main.c</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="themeBtn" onclick="toggleTheme()">Light / Dark Theme</button>
+      <button onclick="window.print()">Print / Save PDF</button>
+      <button class="primary" onclick="exportSelfHTML()">Export .HTML</button>
+    </div>
+  </div>
+
+  <nav class="tabs-bar" id="tabsBar">
+    <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
+      Project Architecture <span class="tab-pill">4 Files</span>
+    </button>
+    <button class="tab-btn" data-tab="makefile" onclick="switchTab('makefile')">
+      Makefile <span class="tab-pill">13 lines</span>
+    </button>
+    <button class="tab-btn" data-tab="utilsh" onclick="switchTab('utilsh')">
+      include/utils.h <span class="tab-pill">108 lines</span>
+    </button>
+    <button class="tab-btn" data-tab="utilsc" onclick="switchTab('utilsc')">
+      src/utils.c <span class="tab-pill">822 lines</span>
+    </button>
+    <button class="tab-btn" data-tab="mainc" onclick="switchTab('mainc')">
+      src/main.c <span class="tab-pill">2,853 lines</span>
+    </button>
+    <button class="tab-btn" data-tab="analyzer" onclick="switchTab('analyzer')">
+      Live Line-by-Line Analyzer <span class="tab-pill">Paste Code</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <!-- OVERVIEW TAB -->
+  <section id="tab-overview" class="tab-panel">
+    <div class="stats-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Source Lines</div>
+        <div class="kpi-val">3,796</div>
+        <div class="kpi-sub">Makefile (13) + utils.h (108) + utils.c (822) + main.c (2,853)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Core Domain Models</div>
+        <div class="kpi-val">5 Structs</div>
+        <div class="kpi-sub">date, salle, reservation, stat_salle, modele_regression</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Backend Functions</div>
+        <div class="kpi-val">21 Functions</div>
+        <div class="kpi-sub">JSON persistence, conflict detection, billing, OLS forecasting</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">TUI Screens &amp; Themes</div>
+        <div class="kpi-val">8 Screens / 3</div>
+        <div class="kpi-sub">Mouse + keyboard ncurses dashboard (Ocean, Emeraude, Royal)</div>
+      </div>
+    </div>
+
+    <div class="arch-grid">
+      <div class="card">
+        <h3>1. Build System (Makefile — 13 lines)</h3>
+        <p>Compiles <code>src/main.c</code> and <code>src/utils.c</code> together using <code>gcc -Wall -Wextra -Iinclude</code> and links three external libraries:</p>
+        <ul>
+          <li><code>-lcjson</code> for reading/writing <code>data/salles.json</code> and <code>data/reservations.json</code>.</li>
+          <li><code>-lncurses</code> for the full-screen terminal UI, 256-color themes, and mouse events.</li>
+          <li><code>-lm</code> for floating-point rounding (<code>lround</code>) in progress gauges.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2. Data Models &amp; API Contract (include/utils.h — 108 lines)</h3>
+        <p>Protected by <code>#ifndef UTILS_H</code>, it defines the five core structures shared across the backend and UI:</p>
+        <ul>
+          <li><code>date</code> &amp; <code>enum mois</code>: calendar timestamp (<code>DD-MM-YYYY HH:MM:SS</code>).</li>
+          <li><code>salle</code> &amp; <code>enum statut</code>: room metadata, hourly rate, equipment list, and availability.</li>
+          <li><code>reservation</code> &amp; <code>enum statut_reservation</code>: booking record with client, room, window, attendees, HT total, and status.</li>
+          <li><code>stat_salle</code> &amp; <code>modele_regression</code>: popularity ranking and OLS linear regression parameters (<code>a</code>, <code>b</code>, <code>r2</code>).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3. Business Logic &amp; Analytics Engine (src/utils.c — 822 lines)</h3>
+        <p>Separates all file I/O, validation, billing, and statistical computation from UI rendering:</p>
+        <ul>
+          <li><strong>JSON I/O:</strong> <code>read_data</code>, <code>charger_salles</code>, <code>charger_reservations</code>, <code>creer_reservation</code>.</li>
+          <li><strong>Validation &amp; Pricing:</strong> <code>parse_date</code>, <code>verifier_capacite</code>, half-open interval overlap check <code>verifier_chevauchement_dates</code>, and <code>calculer_tarif</code> via <code>mktime</code>/<code>difftime</code>.</li>
+          <li><strong>Invoicing &amp; Forecasting:</strong> <code>generer_facture</code> writes formatted receipts with 18% VAT to <code>factures/facture_&lt;id&gt;.txt</code>; <code>entrainer_regression_salle</code> fits Ordinary Least Squares (<code>y = a*x + b</code>) with R&sup2; confidence.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4. Interactive ncurses TUI (src/main.c — 2,853 lines)</h3>
+        <p>Implements a mouse-enabled executive dashboard and 8 specialized views:</p>
+        <ul>
+          <li><strong>UI Toolkit:</strong> 24 color pairs across 3 switchable themes, drop-shadowed titled frames, proportional gauges, scrollbars, safe text inputs (disabling mouse capture during <code>getnstr</code>), and modal alerts.</li>
+          <li><strong>8 Interactive Screens:</strong> Room Catalog, Reservations Manager, Guided Booking Wizard, Invoice Generator &amp; Viewer, Revenue Breakdown, Monthly Histogram, Top-3 Podium, and OLS Revenue Forecast.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODE VIEWER PANEL (SHARED FOR MAKEFILE, UTILS.H, UTILS.C, MAIN.C) -->
+  <section id="tab-code" class="tab-panel hidden">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input type="search" id="searchInput" placeholder="Filter by line #, code, or explanation..." oninput="renderActiveFile()" />
+        <select id="sectionSelect" onchange="jumpToSection(this.value)">
+          <option value="">All Sections / Functions</option>
+        </select>
+      </div>
+      <div class="toolbar-right">
+        <span id="matchCounter" class="subtitle"></span>
+        <button onclick="clearFilters()">Reset Filter</button>
+      </div>
+    </div>
+
+    <div class="code-table-wrap" id="codeContainer"></div>
+  </section>
+
+  <!-- LIVE LINE-BY-LINE ANALYZER TAB -->
+  <section id="tab-analyzer" class="tab-panel hidden">
+    <div class="card">
+      <h3>Live C / Makefile Line-by-Line Annotator</h3>
+      <p class="subtitle">Paste any C snippet or function range (for example, any block from <code>src/utils.c</code> or <code>src/main.c</code>) and click <strong>Annotate Line by Line</strong> to generate an instant syntax-highlighted table.</p>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+        <label class="subtitle">Starting Line #: <input type="number" id="startLineNum" value="1" min="1" style="width:90px;" /></label>
+        <button class="primary" onclick="runCustomAnalyzer()">Annotate Line by Line</button>
+      </div>
+      <textarea id="customCodeInput" class="custom-code" placeholder="Paste C code lines here..."></textarea>
+    </div>
+    <div class="code-table-wrap" id="customOutput" style="margin-top:16px;"></div>
+  </section>
+</main>
+
+<script>
+const FILES_DATA = {
+  makefile: {
+    title: "Makefile (13 lines — Complete Every-Line Breakdown)",
+    sections: [
+      {
+        name: "Compiler & Flag Variables (Lines 1–3)",
+        rows: [
+          [1, "CC = gcc", "Defines the C compiler variable CC as gcc (GNU Compiler Collection)."],
+          [2, "CFLAGS = -Wall -Wextra -Iinclude", "Sets compiler flags: enable standard warnings (-Wall), extra warnings (-Wextra), and add include/ to the header search path (-Iinclude)."],
+          [3, "LDFLAGS = -lcjson -lncurses -lm", "Specifies linker flags to link cJSON (-lcjson), ncurses (-lncurses), and the C math library (-lm)."]
+        ]
+      },
+      {
+        name: "Build, Clean & Run Targets (Lines 4–13)",
+        rows: [
+          [4, "", "Blank separator line for readability between variable definitions and build rules."],
+          [5, "build/main: src/main.c src/utils.c include/utils.h", "Default build target build/main; rebuilds whenever src/main.c, src/utils.c, or include/utils.h is modified."],
+          [6, "\tmkdir -p build", "Creates the build/ output directory if it does not already exist (-p avoids errors if it exists)."],
+          [7, "\t$(CC) $(CFLAGS) src/main.c src/utils.c -o build/main $(LDFLAGS)", "Compiles both C source files and links them into the executable binary build/main."],
+          [8, "", "Blank separator line before utility phony-style targets."],
+          [9, "clean:", "Declares the clean target used to remove compiled build artifacts."],
+          [10, "\trm -rf build/main", "Deletes the compiled binary build/main so the next make performs a fresh build."],
+          [11, "", "Blank separator line before the run target."],
+          [12, "run:", "Declares the run convenience target to launch the application."],
+          [13, "\t./build/main", "Executes the compiled terminal application from the project root directory (so relative paths data/ and factures/ resolve properly)."]
+        ]
+      }
+    ]
+  },
+
+  utilsh: {
+    title: "include/utils.h (108 lines — Complete Every-Line Breakdown)",
+    sections: [
+      {
+        name: "Include Guard & Standard Header (Lines 1–5)",
+        rows: [
+          [1, "#ifndef UTILS_H", "Header include guard: checks whether UTILS_H has not yet been defined in this translation unit."],
+          [2, "#define UTILS_H", "Defines UTILS_H so subsequent #include \"utils.h\" directives are skipped, preventing duplicate struct definitions."],
+          [3, "", "Blank separator line."],
+          [4, "#include <stdbool.h>", "Imports C99 boolean support (bool, true, false) used in struct fields and function signatures."],
+          [5, "", "Blank separator line before data model declarations."]
+        ]
+      },
+      {
+        name: "Struct date & enum mois (Lines 6–15)",
+        rows: [
+          [6, "typedef struct {", "Starts the definition of the date structure type representing a calendar date and time."],
+          [7, "    int jour;", "Day of the month (1–31)."],
+          [8, "    enum mois {", "Begins an inline enumeration mapping French month names to 1-based integers."],
+          [9, "        JANVIER = 1, FEVRIER = 2, MARS = 3, AVRIL = 4, MAI = 5, JUIN = 6,", "Defines months 1 through 6 (January to June)."],
+          [10, "        JUILLET = 7, AOUT = 8, SEPTEMBRE = 9, OCTOBRE = 10, NOVEMBRE = 11, DECEMBRE = 12", "Defines months 7 through 12 (July to December)."],
+          [11, "    } mois;", "Declares the mois field of type enum mois inside struct date."],
+          [12, "    int annee;", "Four-digit calendar year (e.g., 2026)."],
+          [13, "    int heures, minutes, secondes;", "Time-of-day components in 24-hour format (hours 0–23, minutes 0–59, seconds 0–59)."],
+          [14, "} date;", "Completes the typedef alias date."],
+          [15, "", "Blank separator line."]
+        ]
+      },
+      {
+        name: "Struct salle & enum statut (Lines 16–26)",
+        rows: [
+          [16, "typedef struct {", "Starts the definition of the salle structure modeling a meeting room / workspace."],
+          [17, "    char nom[100];", "Fixed-size string buffer storing the room name (up to 99 characters + null terminator)."],
+          [18, "    int capacite;", "Maximum number of participants the room can accommodate."],
+          [19, "    float tarif_horaire;", "Hourly rental rate in Tunisian Dinars (DT/hour)."],
+          [20, "    char equipements[255];", "Comma-separated description of room equipment (projector, Wi-Fi, video conferencing, etc.)."],
+          [21, "    enum statut {", "Inline enumeration representing current room availability status."],
+          [22, "        LIBRE = 0,", "Status 0: room is free / available."],
+          [23, "        RESERVEE = 1", "Status 1: room is currently marked reserved."],
+          [24, "    } statut;", "Declares the statut member on struct salle."],
+          [25, "} salle;", "Completes the typedef alias salle."],
+          [26, "", "Blank separator line."]
+        ]
+      },
+      {
+        name: "Struct reservation & enum statut_reservation (Lines 27–40)",
+        rows: [
+          [27, "typedef struct {", "Starts the definition of the reservation structure representing a single booking."],
+          [28, "    int id_reservation;", "Unique numeric identifier for the reservation."],
+          [29, "    char nom_client[100];", "Client or company name (up to 99 chars + '\\0')."],
+          [30, "    char nom_salle_reservation[100];", "Name of the booked room matching salle.nom."],
+          [31, "    date date_debut;", "Start date and time of the reservation."],
+          [32, "    date date_fin;", "End date and time of the reservation."],
+          [33, "    int nb_personnes;", "Number of attendees booked for the session."],
+          [34, "    float tarif;", "Computed pre-tax (HT) total price in DT (duration_hours * tarif_horaire)."],
+          [35, "    enum statut_reservation {", "Inline enumeration tracking booking lifecycle status."],
+          [36, "        EN_COURS = 1,", "Status 1: active/ongoing reservation (checked during conflict detection)."],
+          [37, "        ACHEVEE = 2", "Status 2: completed/past reservation."],
+          [38, "    } statut_reservation;", "Declares the statut_reservation field on struct reservation."],
+          [39, "} reservation;", "Completes the typedef alias reservation."],
+          [40, "", "Blank separator line."]
+        ]
+      },
+      {
+        name: "Analytics & Regression Structs (Lines 41–56)",
+        rows: [
+          [41, "typedef struct {", "Starts stat_salle, used to aggregate per-room booking counts and revenue for rankings."],
+          [42, "    char nom_salle[100];", "Room name."],
+          [43, "    int nb_reservations;", "Total number of bookings recorded for this room."],
+          [44, "    float ca_total;", "Cumulative pre-tax revenue (Chiffre d'Affaires) generated by this room."],
+          [45, "} stat_salle;", "Completes the typedef alias stat_salle."],
+          [46, "", "Blank separator line."],
+          [47, "typedef struct {", "Starts modele_regression, storing a fitted Ordinary Least Squares (OLS) linear model y = a*x + b."],
+          [48, "    char nom_salle[100];", "Room name modeled by this regression instance."],
+          [49, "    double a;       // Pente (variation moyenne du CA en DT par mois)", "Slope a: average monthly revenue change in DT/month."],
+          [50, "    double b;       // Ordonnee a l'origine (CA de base au mois t_min)", "Intercept b: baseline monthly revenue at reference index x = 0 (t_min)."],
+          [51, "    double r2;      // Coefficient de determination (fiabilite entre 0 et 1)", "Coefficient of determination R^2 in [0, 1] measuring goodness-of-fit."],
+          [52, "    int t_min;      // Indice du premier mois de reference (annee * 12 + mois - 1)", "Linearized month index of the earliest observation in the dataset."],
+          [53, "    int nb_mois;    // Nombre de mois utilises pour entrainer le modele", "Number of contiguous months spanned by the training window."],
+          [54, "    bool valide;    // true si l'historique couvre au moins 2 mois distincts", "Validity flag: true only when at least 2 distinct months exist and variance > 0."],
+          [55, "} modele_regression;", "Completes the typedef alias modele_regression."],
+          [56, "", "Blank separator line."]
+        ]
+      },
+      {
+        name: "Function Prototypes (Lines 57–108)",
+        rows: [
+          [57, "// Lecture / Chargement JSON", "Section comment: JSON file reading and deserialization functions."],
+          [58, "char *read_data(const char *path);", "Reads an entire file into a null-terminated heap string; returns NULL on error."],
+          [59, "int charger_salles(const char *path, salle **tableau_salles);", "Parses a JSON array of rooms into a heap-allocated salle array; returns count or -1."],
+          [60, "int charger_reservations(const char *path, reservation **tableau_reservations);", "Parses a JSON array of reservations into a heap-allocated reservation array; returns count or -1."],
+          [61, "", "Blank separator line."],
+          [62, "// Dates et validations", "Section comment: date parsing, comparison, availability, capacity, and overlap checks."],
+          [63, "int parse_date(const char *str, date *d);", "Parses \"DD-MM-YYYY HH:MM:SS\" into a date struct; returns 1 if valid, 0 otherwise."],
+          [64, "int comparer_dates(date d1, date d2);", "Compares two date structs chronologically (-1 if d1 < d2, 0 if equal, +1 if d1 > d2)."],
+          [65, "void verifier_disponible(const salle *salles, int nb_salles);", "Prints names of all rooms whose statut equals LIBRE."],
+          [66, "bool verifier_capacite(const char *nom_salle, int nb_guest, const salle *salles, int nb_salles);", "Returns true if nom_salle exists and nb_guest <= salle.capacite."],
+          [67, "bool verifier_chevauchement_dates(date De, date Fe, date Dn, date Fn);", "Tests whether two time intervals [De, Fe) and [Dn, Fn) overlap."],
+          [68, "bool verifier_chevauchement_reservations(const reservation *resv,", "Declares reservation-level conflict detector (line 1 of 3)."],
+          [69, "                                         const reservation *tableau_reservations,", "Parameter 2: existing reservations array."],
+          [70, "                                         int nb_reservations);", "Parameter 3: count of existing reservations; returns true if an EN_COURS conflict exists."],
+          [71, "", "Blank separator line."],
+          [72, "// Tarif, creation et facturation", "Section comment: pricing calculation, JSON persistence, and text invoice generation."],
+          [73, "int calculer_tarif(reservation *resv, const salle *tableau_salles, int nb_salles);", "Computes resv->tarif = duration_hours * room.tarif_horaire; returns 0 or -1."],
+          [74, "int creer_reservation(int id_reservation, const char * const nom_client,", "Declares JSON append/save function (line 1 of 4)."],
+          [75, "                      const char * const nom_salle_reservation,", "Parameter 3: room name."],
+          [76, "                      date date_debut, date date_fin,", "Parameters 4–5: start and end timestamps."],
+          [77, "                      int nb_personnes, float tarif, char statut);", "Parameters 6–8: attendee count, price, and status; writes data/reservations.json."],
+          [78, "int generer_facture(int id_reservation,", "Declares invoice generator (line 1 of 3)."],
+          [79, "                    const reservation *reservations, int nb_reservations,", "Parameters 2–3: reservations array and count."],
+          [80, "                    const salle *salles, int nb_salles);", "Parameters 4–5: rooms array and count; outputs factures/facture_<id>.txt."],
+          [81, "", "Blank separator line."],
+          [82, "// Statistiques", "Section comment: revenue, monthly volume, and room popularity analytics."],
+          [83, "float calculer_ca_salle(const char *nom_salle,", "Declares per-room revenue calculator (line 1 of 2)."],
+          [84, "                        const reservation *reservations, int nb_reservations);", "Sums tarif for all bookings matching nom_salle."],
+          [85, "void afficher_ca_par_salle(const salle *salles, int nb_salles,", "Declares console table printer for room revenues (line 1 of 2)."],
+          [86, "                           const reservation *reservations, int nb_reservations);", "Prints formatted revenue breakdown and grand total."],
+          [87, "int compter_reservations_par_mois(const reservation *tableau_reservations, int nb_reservations,", "Declares monthly booking counter (line 1 of 2)."],
+          [88, "                                  int mois_cible, int annee);", "Counts reservations starting in mois_cible (and optional year if annee > 0)."],
+          [89, "void afficher_reservations_par_mois(const reservation *reservations, int nb_reservations,", "Declares console printer for 12-month breakdown (line 1 of 2)."],
+          [90, "                                    int annee);", "Prints monthly counts for the given year (or all years if <= 0)."],
+          [91, "int calculer_salles_populaires(const salle *salles, int nb_salles,", "Declares popularity ranking builder (line 1 of 3)."],
+          [92, "                               const reservation *reservations, int nb_reservations,", "Parameters 3–4: reservations list and count."],
+          [93, "                               stat_salle **classement);", "Allocates and qsort-sorts a stat_salle array by bookings desc, revenue desc, name asc."],
+          [94, "void afficher_salles_populaires(const salle *salles, int nb_salles,", "Declares console top-N podium printer (line 1 of 3)."],
+          [95, "                                const reservation *reservations, int nb_reservations,", "Parameters 3–4: reservations list and count."],
+          [96, "                                int top_n);", "Prints top_n ranked rooms and frees temporary ranking memory."],
+          [97, "", "Blank separator line."],
+          [98, "// Previsions (Regression lineaire par moindres carres ordinaires)", "Section comment: OLS linear regression forecasting prototypes."],
+          [99, "modele_regression entrainer_regression_salle(const char *nom_salle,", "Declares OLS model trainer for a room (line 1 of 3)."],
+          [100, "                                             const reservation *reservations,", "Parameter 2: historical reservations array."],
+          [101, "                                             int nb_reservations);", "Returns trained modele_regression struct."],
+          [102, "double predire_ca_salle(const modele_regression *modele,", "Declares single-month revenue predictor (line 1 of 2)."],
+          [103, "                        int mois_cible, int annee_cible);", "Evaluates max(0.0, a * x_cible + b) for target month/year."],
+          [104, "void afficher_previsions_ca(const salle *salles, int nb_salles,", "Declares console forecast table printer (line 1 of 3)."],
+          [105, "                            const reservation *reservations, int nb_reservations,", "Parameters 3–4: historical reservations."],
+          [106, "                            int mois_cible, int annee_cible);", "Prints per-room slope, R^2, predicted revenue, and total forecast."],
+          [107, "", "Blank separator line."],
+          [108, "#endif", "Closes the UTILS_H header include guard."]
+        ]
+      }
+    ]
+  },
+
+  utilsc: {
+    title: "src/utils.c (822 lines — Function-by-Function & Line-Numbered Breakdown)",
+    sections: [
+      {
+        name: "1. Headers & creer_reservation (Lines 1–66)",
+        rows: [
+          [1, "#include \"../include/utils.h\"", "Imports project structs, enums, and function declarations."],
+          [2, "#include <cjson/cJSON.h>", "Imports cJSON API for parsing and serializing JSON arrays/objects."],
+          [8, "#include <sys/stat.h>", "Imports POSIX mkdir() used by generer_facture to ensure factures/ exists."],
+          [9, "#include <time.h>", "Imports struct tm, mktime(), difftime(), time(), and localtime()."],
+          [11, "int creer_reservation(int id_reservation, const char *const nom_client, ...", "Appends a new reservation object to data/reservations.json and persists it to disk."],
+          [15, "char *contenu = read_data(\"data/reservations.json\");", "Loads existing JSON text from disk (returns NULL if file does not yet exist)."],
+          [16, "cJSON *tableau = contenu ? cJSON_Parse(contenu) : NULL;", "Parses existing JSON content into a cJSON AST node."],
+          [17, "free(contenu);", "Immediately frees raw file buffer because cJSON allocates its own internal strings."],
+          [19, "if (!cJSON_IsArray(tableau)) {", "Guards against missing, empty, or corrupted non-array JSON files."],
+          [22, "  tableau = cJSON_CreateArray();", "Creates a fresh empty JSON array [] if no valid array existed."],
+          [25, "cJSON *json = cJSON_CreateObject();", "Creates a new JSON object {} representing the reservation."],
+          [32, "snprintf(str_date_debut, sizeof(str_date_debut), \"%02d-%02d-%04d %02d:%02d:%02d\", ...);", "Formats date_debut into canonical \"DD-MM-YYYY HH:MM:SS\" string."],
+          [46, "cJSON_AddItemToArray(tableau, json);", "Appends the new reservation object to the root JSON array (transferring ownership)."],
+          [48, "char *json_str = cJSON_Print(tableau);", "Serializes the updated JSON array into a formatted string."],
+          [54, "FILE *fp = fopen(\"data/reservations.json\", \"w\");", "Opens data/reservations.json for writing and overwrites with updated JSON."],
+          [63, "cJSON_free(json_str); cJSON_Delete(tableau); return 0;", "Releases serialized buffer and entire cJSON tree cleanly before returning success (0)."]
+        ]
+      },
+      {
+        name: "2. read_data & charger_salles (Lines 68–157)",
+        rows: [
+          [68, "char *read_data(const char *path) {", "Reads any file in binary mode (\"rb\") into an exact-sized null-terminated heap buffer."],
+          [74, "fseek(f, 0, SEEK_END); long taille = ftell(f); rewind(f);", "Measures exact file byte length via SEEK_END + ftell, then rewinds to byte 0."],
+          [82, "char *raw_data = (char *)malloc((size_t)taille + 1);", "Allocates taille + 1 bytes on the heap for content plus trailing '\\0'."],
+          [88, "size_t lus = fread(raw_data, 1, (size_t)taille, f); raw_data[lus] = '\\0';", "Reads file bytes and null-terminates at the exact byte count read."],
+          [94, "int charger_salles(const char *path, salle **tableau_salles) {", "Deserializes JSON room records into a dynamically allocated array of salle structs."],
+          [112, "int nb_salles = cJSON_GetArraySize(root);", "Counts elements in the parsed JSON root array."],
+          [118, "*tableau_salles = (salle *)calloc((size_t)nb_salles, sizeof(salle));", "Zero-allocates nb_salles structs via calloc so all fields start clean."],
+          [134, "strncpy((*tableau_salles)[i].nom, nom->valuestring, sizeof(...) - 1);", "Safely copies room name with bounded length and explicit '\\0' termination on line 136."],
+          [150, "if (cJSON_IsNumber(statut)) (*tableau_salles)[i].statut = (enum statut)statut->valueint;", "Maps numeric JSON status (0 or 1) to enum statut (LIBRE / RESERVEE)."]
+        ]
+      },
+      {
+        name: "3. Availability, Capacity, Date Parsing & charger_reservations (Lines 159–304)",
+        rows: [
+          [159, "void verifier_disponible(const salle *salles, int nb_salles) {", "Iterates over salles[] and prints every room where statut == LIBRE."],
+          [177, "bool verifier_capacite(const char *nom_salle, int nb_guest, const salle *salles, int nb_salles) {", "Validates positive guest count and checks nb_guest <= salles[i].capacite for the named room."],
+          [191, "int parse_date(const char *str, date *d) {", "Parses and validates \"DD-MM-YYYY HH:MM:SS\" strings into a date struct."],
+          [198, "int parsed = sscanf(str, \"%d-%d-%d %d:%d:%d%c\", &j, &m, &a, &h, &min, &s, &extra);", "Uses %c sentinel to reject trailing garbage; requires parsed == 6."],
+          [203, "if (j < 1 || j > 31 || m < JANVIER || m > DECEMBRE || a < 1900 || ...)", "Enforces calendar range bounds on day, month, year, hour, minute, and second."],
+          [217, "int charger_reservations(const char *path, reservation **tableau_reservations) {", "Loads data/reservations.json into a calloc-allocated array of reservation structs."],
+          [262, "if (!statut_reservation) statut_reservation = cJSON_GetObjectItemCaseSensitive(item, \"statut\");", "Supports both \"statut_reservation\" and legacy \"statut\" JSON keys for backward compatibility."],
+          [284, "parse_date(date_debut->valuestring, &(*tableau_reservations)[i].date_debut);", "Converts ISO-like string timestamps in JSON back into structured date fields."]
+        ]
+      },
+      {
+        name: "4. Date Comparison, Conflict Detection & Pricing (Lines 306–384)",
+        rows: [
+          [306, "int comparer_dates(date d1, date d2) {", "Lexicographically compares year, month, day, hour, minute, second returning -1, 0, or +1."],
+          [322, "bool verifier_chevauchement_dates(date De, date Fe, date Dn, date Fn) {", "Classic half-open interval overlap formula: (Dn < Fe) && (Fn > De). Back-to-back bookings do not conflict."],
+          [326, "bool verifier_chevauchement_reservations(const reservation *resv, ...) {", "Scans existing EN_COURS bookings for the same room and returns true on any time overlap."],
+          [347, "static time_t date_vers_timestamp(date d) {", "Converts a custom date struct into POSIX time_t via struct tm and mktime() (adjusting year - 1900 and mon - 1)."],
+          [359, "int calculer_tarif(reservation *resv, const salle *tableau_salles, int nb_salles) {", "Finds the room's hourly rate, computes elapsed hours via difftime(t_fin, t_debut) / 3600.0, and sets resv->tarif."]
+        ]
+      },
+      {
+        name: "5. Invoice Generator — generer_facture (Lines 386–473)",
+        rows: [
+          [386, "int generer_facture(int id_reservation, const reservation *reservations, ...) {", "Looks up reservation by ID, enriches with room equipment & hourly rate, and writes a formatted receipt."],
+          [425, "mkdir(\"factures\", 0755);", "Creates the factures/ directory if absent with rwxr-xr-x permissions."],
+          [427, "snprintf(nom_fichier, sizeof(nom_fichier), \"factures/facture_%d.txt\", r.id_reservation);", "Builds output path factures/facture_<ID>.txt."],
+          [435, "float montant_ht = r.tarif; float tva = montant_ht * 0.18f; float montant_ttc = montant_ht + tva;", "Calculates 18% VAT (TVA) and total tax-included amount (TTC)."],
+          [442, "fprintf(fp, \"Facture N°      : FAC-%04d-%04d\\n\", ajd->tm_year + 1900, r.id_reservation);", "Writes formatted invoice header, client/room metadata, duration, HT, TVA, and TTC totals."]
+        ]
+      },
+      {
+        name: "6. Revenue, Monthly Volume & Popularity Ranking (Lines 475–652)",
+        rows: [
+          [475, "float calculer_ca_salle(const char *nom_salle, const reservation *reservations, int nb_reservations) {", "Sums tarif across all reservations matching nom_salle."],
+          [490, "void afficher_ca_par_salle(...) {", "Prints an ASCII table of reservation counts and revenues per room plus grand total."],
+          [528, "int compter_reservations_par_mois(..., int mois_cible, int annee) {", "Counts reservations starting in mois_cible (filtering by year when annee > 0)."],
+          [546, "void afficher_reservations_par_mois(...) {", "Prints all 12 months (Janvier–Decembre) with booking counts and annual total."],
+          [576, "static int comparer_popularite(const void *a, const void *b) {", "qsort comparator sorting rooms by nb_reservations DESC, then ca_total DESC, then nom_salle ASC."],
+          [590, "int calculer_salles_populaires(..., stat_salle **classement) {", "Allocates stat_salle[], aggregates booking counts & revenue per room, and sorts via qsort()."],
+          [620, "void afficher_salles_populaires(..., int top_n) {", "Displays the top N ranked rooms in tabular format and frees classement."]
+        ]
+      },
+      {
+        name: "7. OLS Linear Regression Revenue Forecasting (Lines 654–822)",
+        rows: [
+          [654, "static int mois_vers_indice(int mois_val, int annee) { return annee * 12 + (mois_val - 1); }", "Maps (year, month) onto a continuous integer timeline so multi-year gaps are handled accurately."],
+          [658, "modele_regression entrainer_regression_salle(const char *nom_salle, ...) {", "Fits an Ordinary Least Squares (OLS) trend line y = a*x + b over monthly room revenues."],
+          [676, "for (int i = 0; i < nb_reservations; i++) { ... }", "First pass finds global timeline bounds [t_min, t_max] across valid reservations."],
+          [699, "double *y = (double *)calloc((size_t)nb_mois, sizeof(double));", "Allocates contiguous monthly revenue series y[0..nb_mois-1] (months with 0 bookings stay 0.0)."],
+          [723, "double x_moy = somme_x / (double)nb_mois; double y_moy = somme_y / (double)nb_mois;", "Computes sample means x_bar and y_bar."],
+          [728, "for (int k = 0; k < nb_mois; k++) { ... num += dx * dy; den += dx * dx; }", "Computes covariance numerator Sum((x - x_bar)(y - y_bar)) and variance denominator Sum((x - x_bar)^2)."],
+          [739, "m.a = num / den; m.b = y_moy - m.a * x_moy;", "Computes exact OLS slope a and intercept b."],
+          [745, "for (int k = 0; k < nb_mois; k++) { ... ss_res += err * err; ss_tot += ecart * ecart; }", "Computes residual sum of squares (SS_res) and total sum of squares (SS_tot)."],
+          [754, "m.r2 = 1.0 - (ss_res / ss_tot);", "Calculates coefficient of determination R^2 and clamps it to [0.0, 1.0]."],
+          [771, "double predire_ca_salle(const modele_regression *modele, int mois_cible, int annee_cible) {", "Projects x_cible = mois_vers_indice(...) - t_min and clamps negative forecasts to 0.0."],
+          [785, "void afficher_previsions_ca(...) {", "Trains models for every room, prints monthly slope, R^2 %, predicted revenue, and summed forecast."]
+        ]
+      }
+    ]
+  },
+
+  mainc: {
+    title: "src/main.c (2,853 lines — Architecture, Widgets & 8 Screens Breakdown)",
+    sections: [
+      {
+        name: "1. Palette, Color Pairs & 3 Switchable Themes (Lines 1–144)",
+        rows: [
+          [1, "#include \"../include/utils.h\"", "Links UI layer to backend structs and functions declared in utils.h."],
+          [5, "#include <ncurses.h>", "Imports ncurses terminal rendering, color pairs, keyboard constants, and MEVENT mouse API."],
+          [15, "enum { CP_HEADER = 1, CP_FOOTER, CP_BTN, ..., CP_GOLD, CP_SILVER, CP_BRONZE };", "Enumerates 24 semantic ncurses color pair IDs for headers, badges, zebra rows, gauges, and podium medals."],
+          [42, "typedef enum { THEME_OCEAN = 0, THEME_EMERALD = 1, THEME_ROYAL = 2, THEME_COUNT = 3 } ThemeId;", "Defines three switchable color themes toggled live via [T] or clicking the top-right theme badge."],
+          [57, "static void appliquer_theme(ThemeId theme) {", "Configures all 24 color pairs using 256-color xterm codes when COLORS >= 256, with an 8-color fallback."],
+          [63, "use_default_colors();", "Enables -1 default terminal background transparency so boxes blend naturally with the user's terminal."]
+        ]
+      },
+      {
+        name: "2. Mouse Helpers, String Utilities & Real-Time KPIs (Lines 145–224)",
+        rows: [
+          [148, "static bool est_clic_gauche(mmask_t bstate) { ... }", "Matches BUTTON1_CLICKED, BUTTON1_PRESSED, or BUTTON1_DOUBLE_CLICKED for cross-terminal compatibility."],
+          [153, "static bool est_double_clic(mmask_t bstate) { return (bstate & BUTTON1_DOUBLE_CLICKED) != 0; }", "Detects double-clicks used to launch invoice generation directly from table rows."],
+          [157, "static bool contient_insensible(const char *texte, const char *filtre) {", "Case-insensitive substring search using tolower((unsigned char)...) for live table filtering."],
+          [177, "static void tronquer_chaine(const char *src, char *dst, size_t max_chars) {", "Truncates long room/client names cleanly with \"...\" ellipsis to prevent column overflow."],
+          [199, "static double calculer_ca_total(...) / compter_salles_libres(...) / compter_res_en_cours(...)", "Computes top-level dashboard KPI metrics in O(N) passes."]
+        ]
+      },
+      {
+        name: "3. Reusable ncurses Visual Components (Lines 225–506)",
+        rows: [
+          [228, "static void remplir_ligne(int y, int x, int w, int pair, attr_t attrs) {", "Paints a solid colored horizontal bar using mvhline(y, x, ' ', w)."],
+          [236, "static void dessiner_cadre_titre(int y, int x, int h, int w, const char *titre, int pair_bord, bool ombre) {", "Draws ACS box-drawing borders, optional ACS_CKBOARD drop shadow, and a centered/left-aligned bold title."],
+          [284, "static void dessiner_separateur(int y, int x, int w, int pair_bord) {", "Draws an internal horizontal divider with ACS_LTEE and ACS_RTEE connectors."],
+          [294, "static void dessiner_jauge(int y, int x, int largeur, double ratio, int pair_fill) {", "Renders a proportional horizontal progress bar using ACS_CKBOARD filled blocks and ACS_BULLET track dots."],
+          [322, "static void dessiner_scrollbar(int y, int x, int h, int offset, int total, int visibles) {", "Computes proportional thumb size and vertical offset to render a live scrollbar on scrollable tables."],
+          [352, "static void dessiner_entete(const char *ecran, int nb_salles, int nb_res) {", "Renders the 2-row top banner with app title, active screen name, clickable [T] theme badge, live clock, and record counts."],
+          [409, "static void dessiner_barre_bas(const char *aide, const char *btn_droite, bool danger) {", "Renders the bottom status/shortcut bar with a right-aligned clickable action/back button."],
+          [449, "static void lire_champ_stylise(int y, int x, int largeur_champ, char *buf, int taille) {", "Temporarily disables mousemask(0) and enables echo()/curs_set(1) during bounded getnstr() text input, then restores mouse tracking."],
+          [469, "static void afficher_modal_message(...) {", "Displays a centered drop-shadowed confirmation/error dialog and blocks until key press or mouse click."]
+        ]
+      },
+      {
+        name: "4. Screen 1 & Invoice Preview: ecran_salles & afficher_apercu_facture (Lines 507–870)",
+        rows: [
+          [510, "static void ecran_salles(const salle *salles, int nb_salles, int nb_res) {", "Interactive Room Catalog with live [/] search across name & equipment, [F] status filter cycling, mouse wheel scrolling, and bottom detail inspector."],
+          [616, "if (s->statut == LIBRE) { ... printw(\"  LIBRE  \"); } else { ... printw(\" RESERVEE\"); }", "Renders green/red status badges for each room row."],
+          [763, "static void afficher_apercu_facture(int id_res, int nb_salles, int nb_res) {", "Reads factures/facture_<id>.txt into memory and displays a scrollable, syntax-colored receipt preview card."]
+        ]
+      },
+      {
+        name: "5. Screen 2 & Room Picker: ecran_reservations & choisir_salle_interactif (Lines 871–1285)",
+        rows: [
+          [874, "static void ecran_reservations(...) {", "Filterable booking history table supporting [/] client/room search, [S] status toggle (All/En cours/Achevee), bottom HT/TTC inspector, and [F] or double-click invoice generation."],
+          [1135, "static int choisir_salle_interactif(const salle *salles, int nb_salles, int nb_res) {", "Modal popup room selector with live filtering and mouse/keyboard selection used as Step 1 of creating a booking."]
+        ]
+      },
+      {
+        name: "6. Screen 3 & Screen 4: ecran_creer_reservation & ecran_facture (Lines 1286–1700)",
+        rows: [
+          [1289, "static void ecran_creer_reservation(...) {", "3-step guided booking wizard: (1) visual room picker, (2) 4-field form with capacity, date format, and overlap validation, (3) HT/TVA/TTC quote confirmation card."],
+          [1393, "if (strlen(buf_deb) == 16) snprintf(buf_deb_full, sizeof(buf_deb_full), \"%s:00\", buf_deb);", "Automatically appends \":00\" seconds when user enters 16-char \"DD-MM-YYYY HH:MM\" format."],
+          [1524, "if (creer_reservation(...) == 0) { ... charger_reservations(\"data/reservations.json\", &nouvelles); ... }", "Persists booking to JSON and hot-reloads the in-memory reservations array so KPIs and tables update immediately."],
+          [1556, "static void ecran_facture(...) {", "Dedicated invoice generator screen allowing row selection or pressing [I] to type a reservation ID directly."]
+        ]
+      },
+      {
+        name: "7. Screens 5, 6, 7 & 8: Analytics & OLS Forecast Views (Lines 1701–2515)",
+        rows: [
+          [1726, "static void ecran_ca_salles(...) {", "Screen 5: Per-room revenue table with proportional horizontal gauges, percentage share, and [S] toggle between descending revenue and A–Z sort."],
+          [1891, "static void ecran_reservations_mois(...) {", "Screen 6: 12-month horizontal bar histogram with [<] / [>] year selector, [0] all-years mode, and automatic gold *PIC peak detection."],
+          [2045, "static void ecran_salles_populaires(...) {", "Screen 7: Gold/Silver/Bronze Top-3 podium cards above a ranked table with [F] active-rooms filter."],
+          [2258, "static void ecran_prevision_ca(...) {", "Screen 8: Interactive OLS linear regression forecast defaulting to next month, with [<]/[>] month stepping, [D] MM-YYYY jump, R^2 confidence bars, and y = a*x + b equations."]
+        ]
+      },
+      {
+        name: "8. Entry Point & Executive Dashboard Event Loop: main() (Lines 2516–2853)",
+        rows: [
+          [2519, "int main(void) {", "Program entry point."],
+          [2520, "setlocale(LC_ALL, \"\");", "Initializes system locale for proper UTF-8 / accented character handling in ncurses."],
+          [2524, "int nb_salles = charger_salles(\"data/salles.json\", &salles);", "Loads room catalog from data/salles.json (with fallback to data/salles_mathematiciens.json on line 2526)."],
+          [2533, "int nb_reservations = charger_reservations(\"data/reservations.json\", &reservations);", "Loads persisted reservations at startup."],
+          [2538, "initscr(); cbreak(); noecho(); keypad(stdscr, TRUE); curs_set(0);", "Initializes ncurses raw-ish line-buffered input, arrow/function keys, and hides hardware cursor."],
+          [2543, "mouseinterval(150); mousemask(ALL_MOUSE_EVENTS, NULL);", "Configures 150ms double-click threshold and enables full mouse click/wheel reporting."],
+          [2584, "while (1) { ... }", "Main UI render & input loop recomputing live KPIs (free rooms, active bookings, total HT revenue, top room) every frame."],
+          [2605, "if (max_y >= 24 && max_x >= 76) { ... }", "Responsively renders 4 top KPI cards when terminal dimensions are at least 76x24, and switches to 2-column layout at >= 92 cols (line 2664)."],
+          [2815, "if (executer) { switch (selection) { case 0: ... case 8: endwin(); free(salles); free(reservations); return 0; } }", "Dispatches options 1–8 to their respective screens; option 9 restores terminal state via endwin(), frees heap arrays, and exits cleanly."]
+        ]
+      }
+    ]
+  }
+};
+
+let activeFileKey = "overview";
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function highlightC(code) {
+  let s = escapeHtml(code);
+  if (!s.trim()) return "&nbsp;";
+
+  // Comments
+  s = s.replace(/(\/\/.*$|\/\*[\s\S]*?\*\/)/g, '<span class="tok-com">$1</span>');
+  // Preprocessor directives
+  s = s.replace(/^(\s*#\w+.*)/g, '<span class="tok-prep">$1</span>');
+  // Strings
+  s = s.replace(/(&quot;.*?&quot;|".*?")/g, '<span class="tok-str">$1</span>');
+  // C Keywords
+  s = s.replace(/\b(if|else|for|while|switch|case|default|break|continue|return|typedef|struct|enum|const|static|sizeof|void)\b/g, '<span class="tok-kw">$1</span>');
+  // Types
+  s = s.replace(/\b(int|char|float|double|long|short|bool|size_t|time_t|FILE|MEVENT|WINDOW|attr_t|mmask_t|cJSON|date|salle|reservation|stat_salle|modele_regression|ThemeId|LigneCA|LignePrev)\b/g, '<span class="tok-type">$1</span>');
+  // Numbers
+  s = s.replace(/\b(\d+(\.\d+)?f?)\b/g, '<span class="tok-num">$1</span>');
+  return s;
+}
+
+function switchTab(tabKey) {
+  activeFileKey = tabKey;
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabKey);
+  });
+
+  document.getElementById("tab-overview").classList.toggle("hidden", tabKey !== "overview");
+  document.getElementById("tab-analyzer").classList.toggle("hidden", tabKey !== "analyzer");
+
+  const isCodeTab = ["makefile", "utilsh", "utilsc", "mainc"].includes(tabKey);
+  document.getElementById("tab-code").classList.toggle("hidden", !isCodeTab);
+
+  if (isCodeTab) {
+    populateSectionDropdown(tabKey);
+    renderActiveFile();
+  }
+}
+
+function populateSectionDropdown(fileKey) {
+  const select = document.getElementById("sectionSelect");
+  const fileObj = FILES_DATA[fileKey];
+  select.innerHTML = '<option value="">All Sections / Functions (' + fileObj.sections.length + ')</option>';
+  fileObj.sections.forEach((sec, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = sec.name;
+    select.appendChild(opt);
+  });
+}
+
+function jumpToSection(secIdx) {
+  renderActiveFile();
+  if (secIdx !== "") {
+    const el = document.getElementById("sec-" + secIdx);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function clearFilters() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("sectionSelect").value = "";
+  renderActiveFile();
+}
+
+function renderActiveFile() {
+  const fileObj = FILES_DATA[activeFileKey];
+  if (!fileObj) return;
+
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const secFilter = document.getElementById("sectionSelect").value;
+  const container = document.getElementById("codeContainer");
+
+  let html = "";
+  let totalShown = 0;
+
+  fileObj.sections.forEach((sec, sIdx) => {
+    if (secFilter !== "" && String(sIdx) !== secFilter) return;
+
+    const filteredRows = sec.rows.filter(([ln, code, exp]) => {
+      if (!query) return true;
+      return (
+        String(ln).includes(query) ||
+        code.toLowerCase().includes(query) ||
+        exp.toLowerCase().includes(query)
+      );
+    });
+
+    if (filteredRows.length === 0) return;
+    totalShown += filteredRows.length;
+
+    html += `<div class="section-banner" id="sec-${sIdx}">
+      <span>${escapeHtml(sec.name)}</span>
+      <span class="tab-pill">${filteredRows.length} entries</span>
+    </div>`;
+
+    html += `<table class="line-table">
+      <colgroup><col class="col-ln"><col class="col-code"><col class="col-exp"></colgroup>
+      <thead><tr><th>Line</th><th>Source Code</th><th>Line-by-Line Explanation</th></tr></thead>
+      <tbody>`;
+
+    filteredRows.forEach(([ln, code, exp]) => {
+      html += `<tr>
+        <td class="ln">${ln}</td>
+        <td class="code">${highlightC(code)}</td>
+        <td class="exp">${escapeHtml(exp)}</td>
+      </tr>`;
+    });
+
+    html += `</tbody></table>`;
+  });
+
+  if (!html) {
+    html = `<div style="padding:24px; color:var(--muted);">No matching lines found for "${escapeHtml(query)}".</div>`;
+  }
+
+  container.innerHTML = html;
+  document.getElementById("matchCounter").textContent = `${totalShown} documented lines shown`;
+}
+
+function explainGenericLine(raw) {
+  const s = raw.trim();
+  if (!s) return "Blank whitespace line separating logical code blocks.";
+  if (s.startsWith("#include")) return "Preprocessor directive importing external or project header declarations.";
+  if (s.startsWith("#define")) return "Preprocessor macro constant or include-guard definition.";
+  if (s.startsWith("#if")) return "Conditional compilation directive evaluated by the C preprocessor.";
+  if (s.startsWith("#endif")) return "Closes a conditional compilation block.";
+  if (s.startsWith("/*") || s.startsWith("*") || s.startsWith("//")) return "Inline documentation comment explaining the surrounding logic.";
+  if (s === "{" || s === "}") return s === "{" ? "Opens a new lexical block scope." : "Closes the current lexical block scope.";
+  if (s.startsWith("if ") || s.startsWith("if(")) return "Conditional branch evaluating a runtime guard or business rule.";
+  if (s.startsWith("else if")) return "Alternative conditional branch tested when prior conditions evaluate to false.";
+  if (s.startsWith("else")) return "Fallback branch executed when all preceding conditions are false.";
+  if (s.startsWith("for ") || s.startsWith("for(")) return "Counted loop iterating across array indices or screen rows.";
+  if (s.startsWith("while ") || s.startsWith("while(")) return "Condition-controlled loop (typically an interactive UI event loop or search scan).";
+  if (s.startsWith("return")) return "Returns control (and status/value) back to the calling function.";
+  if (s.includes("mvprintw") || s.includes("printw")) return "Renders formatted text onto the ncurses terminal screen buffer.";
+  if (s.includes("attron") || s.includes("attroff")) return "Toggles ncurses color pair and text attributes (e.g., A_BOLD).";
+  if (s.includes("malloc") || s.includes("calloc")) return "Dynamically allocates memory on the C heap.";
+  if (s.includes("free(")) return "Releases heap-allocated memory to prevent memory leaks.";
+  if (s.includes("cJSON_")) return "Invokes cJSON library API to construct, inspect, or serialize JSON data.";
+  return "Executes statement / variable assignment within the current block.";
+}
+
+function runCustomAnalyzer() {
+  const raw = document.getElementById("customCodeInput").value;
+  const start = parseInt(document.getElementById("startLineNum").value, 10) || 1;
+  const lines = raw.split(/\r?\n/);
+  const out = document.getElementById("customOutput");
+
+  if (!raw.trim()) {
+    out.innerHTML = '<div style="padding:16px; color:var(--muted);">Paste one or more lines of C code above first.</div>';
+    return;
+  }
+
+  let html = `<div class="section-banner"><span>Custom Annotated Snippet (${lines.length} lines)</span></div>
+    <table class="line-table">
+      <colgroup><col class="col-ln"><col class="col-code"><col class="col-exp"></colgroup>
+      <thead><tr><th>Line</th><th>Source Code</th><th>Generated Explanation</th></tr></thead>
+      <tbody>`;
+
+  lines.forEach((line, i) => {
+    html += `<tr>
+      <td class="ln">${start + i}</td>
+      <td class="code">${highlightC(line)}</td>
+      <td class="exp">${escapeHtml(explainGenericLine(line))}</td>
+    </tr>`;
+  });
+
+  html += "</tbody></table>";
+  out.innerHTML = html;
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+
+function exportSelfHTML() {
+  const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "reserva_pro_code_explorer.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

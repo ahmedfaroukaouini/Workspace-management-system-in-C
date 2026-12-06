@@ -1,0 +1,22 @@
+============================================================
+                    FACTURE DE RESERVATION                  
+============================================================
+Facture N°      : FAC-2026-0001
+Date d'emission : 30/11/2026
+Statut          : ACHEVEE
+------------------------------------------------------------
+CLIENT          : Amine Ben Ali
+SALLE RESERVEE  : Salle Pythagore
+EQUIPEMENTS     : Climatisation, Système de visioconférence, Écran TV connecté
+PARTICIPANTS    : 45 personne(s)
+------------------------------------------------------------
+Debut           : 15-03-2026 a 09:00
+Fin             : 15-03-2026 a 12:00
+Duree totale    : 3.00 heure(s)
+Tarif horaire   : 132.50 DT / h
+============================================================
+Montant HT      :     397.50 DT
+TVA (19%)       :      71.55 DT
+TOTAL TTC       :     469.05 DT
+============================================================
+           Merci pour votre confiance !                     

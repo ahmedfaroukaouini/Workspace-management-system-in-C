@@ -42,7 +42,7 @@
     "statut": 1
   },
   {
-    "nom": "Salle Omar Khayyam",
+    "nom": "Salle Khayyam",
     "capacite": 20,
     "tarif_horaire": 45.0,
     "equipements": "Accès PMR, Système de visioconférence, Tableau blanc interactif, Projecteur 4K, Prises électriques individuelles",
@@ -56,294 +56,294 @@
     "statut": 1
   },
   {
-    "nom": "Salle René Descartes",
+    "nom": "Salle Descartes",
     "capacite": 25,
     "tarif_horaire": 48.75,
     "equipements": "Système de visioconférence, Climatisation, Tableau blanc interactif, Écran TV connecté, Prises électriques individuelles",
     "statut": 0
   },
   {
-    "nom": "Salle Pierre de Fermat",
+    "nom": "Salle de Fermat",
     "capacite": 100,
     "tarif_horaire": 100.0,
     "equipements": "Tableau noir classique, Système audio surround, Climatisation, Prises électriques individuelles",
     "statut": 0
   },
   {
-    "nom": "Salle Blaise Pascal",
+    "nom": "Salle Pascal",
     "capacite": 150,
     "tarif_horaire": 142.5,
     "equipements": "Système de visioconférence, Projecteur 4K, Prises électriques individuelles",
     "statut": 1
   },
   {
-    "nom": "Salle Isaac Newton",
+    "nom": "Salle Newton",
     "capacite": 40,
     "tarif_horaire": 50.0,
     "equipements": "Accès PMR, Prises électriques individuelles, Système de visioconférence, Écran TV connecté",
     "statut": 1
   },
   {
-    "nom": "Salle Gottfried Wilhelm Leibniz",
+    "nom": "Salle Leibniz",
     "capacite": 60,
     "tarif_horaire": 80.0,
     "equipements": "Climatisation, Wi-Fi haut débit, Système de visioconférence, Prises électriques individuelles",
     "statut": 1
   },
   {
-    "nom": "Salle Leonhard Euler",
+    "nom": "Salle Euler",
     "capacite": 200,
     "tarif_horaire": 185.0,
     "equipements": "Prises électriques individuelles, Système de visioconférence, Wi-Fi haut débit, Climatisation, Écran TV connecté, Projecteur 4K",
     "statut": 0
   },
   {
-    "nom": "Salle Joseph-Louis Lagrange",
+    "nom": "Salle Lagrange",
     "capacite": 20,
     "tarif_horaire": 40.0,
     "equipements": "Système audio surround, Tableau blanc interactif, Accès PMR, Système de visioconférence",
     "statut": 1
   },
   {
-    "nom": "Salle Pierre-Simon de Laplace",
+    "nom": "Salle de Laplace",
     "capacite": 100,
     "tarif_horaire": 105.0,
     "equipements": "Tableau blanc interactif, Écran TV connecté, Climatisation",
     "statut": 1
   },
   {
-    "nom": "Salle Carl Friedrich Gauss",
+    "nom": "Salle Gauss",
     "capacite": 20,
     "tarif_horaire": 45.0,
     "equipements": "Wi-Fi haut débit, Tableau noir classique, Projecteur 4K, Prises électriques individuelles, Système audio surround, Accès PMR",
     "statut": 0
   },
   {
-    "nom": "Salle Sophie Germain",
+    "nom": "Salle Germain",
     "capacite": 100,
     "tarif_horaire": 95.0,
     "equipements": "Écran TV connecté, Système de visioconférence, Wi-Fi haut débit, Tableau noir classique, Tableau blanc interactif",
     "statut": 0
   },
   {
-    "nom": "Salle Augustin-Louis Cauchy",
+    "nom": "Salle Cauchy",
     "capacite": 120,
     "tarif_horaire": 120.0,
     "equipements": "Projecteur 4K, Tableau blanc interactif, Prises électriques individuelles, Système audio surround, Wi-Fi haut débit, Écran TV connecté",
     "statut": 0
   },
   {
-    "nom": "Salle Niels Henrik Abel",
+    "nom": "Salle Abel",
     "capacite": 30,
     "tarif_horaire": 42.5,
     "equipements": "Tableau noir classique, Tableau blanc interactif, Wi-Fi haut débit",
     "statut": 0
   },
   {
-    "nom": "Salle Évariste Galois",
+    "nom": "Salle Galois",
     "capacite": 150,
     "tarif_horaire": 147.5,
     "equipements": "Climatisation, Écran TV connecté, Système audio surround, Tableau blanc interactif",
     "statut": 0
   },
   {
-    "nom": "Salle Bernhard Riemann",
+    "nom": "Salle Riemann",
     "capacite": 200,
     "tarif_horaire": 180.0,
     "equipements": "Prises électriques individuelles, Tableau noir classique, Écran TV connecté, Projecteur 4K, Tableau blanc interactif, Accès PMR",
     "statut": 0
   },
   {
-    "nom": "Salle Ada Lovelace",
+    "nom": "Salle Lovelace",
     "capacite": 50,
     "tarif_horaire": 57.5,
     "equipements": "Accès PMR, Système de visioconférence, Projecteur 4K, Tableau noir classique",
     "statut": 0
   },
   {
-    "nom": "Salle George Boole",
+    "nom": "Salle Boole",
     "capacite": 30,
     "tarif_horaire": 42.5,
     "equipements": "Prises électriques individuelles, Tableau blanc interactif, Système de visioconférence",
     "statut": 1
   },
   {
-    "nom": "Salle Georg Cantor",
+    "nom": "Salle Cantor",
     "capacite": 150,
     "tarif_horaire": 147.5,
     "equipements": "Écran TV connecté, Wi-Fi haut débit, Tableau noir classique, Tableau blanc interactif",
     "statut": 1
   },
   {
-    "nom": "Salle Henri Poincaré",
+    "nom": "Salle Poincaré",
     "capacite": 60,
     "tarif_horaire": 70.0,
     "equipements": "Tableau blanc interactif, Système audio surround, Prises électriques individuelles",
     "statut": 1
   },
   {
-    "nom": "Salle David Hilbert",
+    "nom": "Salle Hilbert",
     "capacite": 60,
     "tarif_horaire": 80.0,
     "equipements": "Tableau blanc interactif, Projecteur 4K, Système audio surround",
     "statut": 1
   },
   {
-    "nom": "Salle Emmy Noether",
+    "nom": "Salle Noether",
     "capacite": 20,
     "tarif_horaire": 40.0,
     "equipements": "Système de visioconférence, Écran TV connecté, Tableau noir classique, Tableau blanc interactif",
     "statut": 1
   },
   {
-    "nom": "Salle Srinivasa Ramanujan",
+    "nom": "Salle Ramanujan",
     "capacite": 25,
     "tarif_horaire": 48.75,
     "equipements": "Système de visioconférence, Tableau blanc interactif, Tableau noir classique, Système audio surround, Climatisation, Projecteur 4K",
     "statut": 0
   },
   {
-    "nom": "Salle Stefan Banach",
+    "nom": "Salle Banach",
     "capacite": 150,
     "tarif_horaire": 132.5,
     "equipements": "Système de visioconférence, Wi-Fi haut débit, Système audio surround",
     "statut": 1
   },
   {
-    "nom": "Salle John von Neumann",
+    "nom": "Salle von Neumann",
     "capacite": 80,
     "tarif_horaire": 85.0,
     "equipements": "Projecteur 4K, Wi-Fi haut débit, Système audio surround, Accès PMR, Système de visioconférence, Écran TV connecté",
     "statut": 1
   },
   {
-    "nom": "Salle Kurt Gödel",
+    "nom": "Salle Gödel",
     "capacite": 40,
     "tarif_horaire": 65.0,
     "equipements": "Wi-Fi haut débit, Système de visioconférence, Climatisation, Tableau blanc interactif, Projecteur 4K, Tableau noir classique",
     "statut": 0
   },
   {
-    "nom": "Salle Alan Turing",
+    "nom": "Salle Turing",
     "capacite": 200,
     "tarif_horaire": 180.0,
     "equipements": "Projecteur 4K, Tableau noir classique, Wi-Fi haut débit",
     "statut": 0
   },
   {
-    "nom": "Salle Claude Shannon",
+    "nom": "Salle Shannon",
     "capacite": 100,
     "tarif_horaire": 95.0,
     "equipements": "Tableau blanc interactif, Accès PMR, Système de visioconférence, Tableau noir classique",
     "statut": 0
   },
   {
-    "nom": "Salle Katherine Johnson",
+    "nom": "Salle Johnson",
     "capacite": 120,
     "tarif_horaire": 115.0,
     "equipements": "Accès PMR, Tableau blanc interactif, Système audio surround",
     "statut": 1
   },
   {
-    "nom": "Salle Alexander Grothendieck",
+    "nom": "Salle Grothendieck",
     "capacite": 40,
     "tarif_horaire": 55.0,
     "equipements": "Système de visioconférence, Climatisation, Système audio surround, Tableau blanc interactif, Prises électriques individuelles",
     "statut": 1
   },
   {
-    "nom": "Salle John Nash",
+    "nom": "Salle Nash",
     "capacite": 80,
     "tarif_horaire": 90.0,
     "equipements": "Projecteur 4K, Tableau noir classique, Tableau blanc interactif",
     "statut": 0
   },
   {
-    "nom": "Salle Maryam Mirzakhani",
+    "nom": "Salle Mirzakhani",
     "capacite": 100,
     "tarif_horaire": 100.0,
     "equipements": "Wi-Fi haut débit, Prises électriques individuelles, Tableau blanc interactif, Tableau noir classique, Accès PMR",
     "statut": 1
   },
   {
-    "nom": "Salle Terence Tao",
+    "nom": "Salle Tao",
     "capacite": 25,
     "tarif_horaire": 53.75,
     "equipements": "Accès PMR, Écran TV connecté, Projecteur 4K, Prises électriques individuelles, Climatisation",
     "statut": 1
   },
   {
-    "nom": "Salle Andrew Wiles",
+    "nom": "Salle Wiles",
     "capacite": 150,
     "tarif_horaire": 132.5,
     "equipements": "Climatisation, Tableau blanc interactif, Écran TV connecté, Prises électriques individuelles",
     "statut": 0
   },
   {
-    "nom": "Salle Grigori Perelman",
+    "nom": "Salle Perelman",
     "capacite": 40,
     "tarif_horaire": 60.0,
     "equipements": "Prises électriques individuelles, Système de visioconférence, Climatisation, Tableau noir classique",
     "statut": 1
   },
   {
-    "nom": "Salle Benoît Mandelbrot",
+    "nom": "Salle Mandelbrot",
     "capacite": 40,
     "tarif_horaire": 50.0,
     "equipements": "Système audio surround, Climatisation, Projecteur 4K",
     "statut": 0
   },
   {
-    "nom": "Salle Cédric Villani",
+    "nom": "Salle Villani",
     "capacite": 50,
     "tarif_horaire": 62.5,
     "equipements": "Wi-Fi haut débit, Tableau noir classique, Système audio surround, Climatisation, Projecteur 4K",
     "statut": 0
   },
   {
-    "nom": "Salle Émilie du Châtelet",
+    "nom": "Salle du Châtelet",
     "capacite": 20,
     "tarif_horaire": 40.0,
     "equipements": "Prises électriques individuelles, Écran TV connecté, Wi-Fi haut débit",
     "statut": 1
   },
   {
-    "nom": "Salle Maria Gaetana Agnesi",
+    "nom": "Salle Agnesi",
     "capacite": 25,
     "tarif_horaire": 38.75,
     "equipements": "Prises électriques individuelles, Projecteur 4K, Accès PMR, Tableau blanc interactif, Tableau noir classique",
     "statut": 0
   },
   {
-    "nom": "Salle Sofia Kovalevskaya",
+    "nom": "Salle Kovalevskaya",
     "capacite": 150,
     "tarif_horaire": 132.5,
     "equipements": "Écran TV connecté, Système audio surround, Wi-Fi haut débit, Tableau blanc interactif, Accès PMR",
     "statut": 0
   },
   {
-    "nom": "Salle Julia Robinson",
+    "nom": "Salle Robinson",
     "capacite": 60,
     "tarif_horaire": 65.0,
     "equipements": "Prises électriques individuelles, Système audio surround, Système de visioconférence, Wi-Fi haut débit",
     "statut": 0
   },
   {
-    "nom": "Salle Paul Erdős",
+    "nom": "Salle Erdős",
     "capacite": 200,
     "tarif_horaire": 170.0,
     "equipements": "Projecteur 4K, Tableau noir classique, Système de visioconférence, Tableau blanc interactif, Écran TV connecté, Wi-Fi haut débit",
     "statut": 1
   },
   {
-    "nom": "Salle Gaspard Monge",
+    "nom": "Salle Monge",
     "capacite": 30,
     "tarif_horaire": 47.5,
     "equipements": "Système de visioconférence, Système audio surround, Prises électriques individuelles",
     "statut": 1
   },
   {
-    "nom": "Salle Jean-Baptiste Joseph Fourier",
+    "nom": "Salle Fourier",
     "capacite": 20,
     "tarif_horaire": 45.0,
     "equipements": "Écran TV connecté, Système audio surround, Prises électriques individuelles, Projecteur 4K, Accès PMR",

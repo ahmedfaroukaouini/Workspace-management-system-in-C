@@ -1,0 +1,22 @@
+============================================================
+                    FACTURE DE RESERVATION                  
+============================================================
+Facture N°      : FAC-2026-0003
+Date d'emission : 30/11/2026
+Statut          : ACHEVEE
+------------------------------------------------------------
+CLIENT          : Youssef Gharbi
+SALLE RESERVEE  : Salle Gauss
+EQUIPEMENTS     : Wi-Fi haut débit, Tableau noir classique, Projecteur 4K, Prises électriques individuelles, Système audio surround, Accès PMR
+PARTICIPANTS    : 30 personne(s)
+------------------------------------------------------------
+Debut           : 10-05-2026 a 08:30
+Fin             : 10-05-2026 a 11:30
+Duree totale    : 3.00 heure(s)
+Tarif horaire   : 45.00 DT / h
+============================================================
+Montant HT      :     240.00 DT
+TVA (19%)       :      43.20 DT
+TOTAL TTC       :     283.20 DT
+============================================================
+           Merci pour votre confiance !                     

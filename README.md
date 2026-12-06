@@ -266,8 +266,7 @@ flowchart TD
 
 ## Authors and licence
 
-Ahmed Farouk Aouini
-
-Fedi Hammami
+|   Ahmed Farouk Aouini ~ Fedi Hammami  |
+|   https://www.linkedin.com/in/ahmed-farouk-aouini/ |    https://www.linkedin.com/in/fedi-hammami-13469b402/ |
 
 See `LICENSE`.

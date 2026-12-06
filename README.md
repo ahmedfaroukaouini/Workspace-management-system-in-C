@@ -176,90 +176,74 @@ The codebase is split into three distinct modules:
 Arrays of rooms and bookings are loaded once by `main()` and passed to `ui_lancer()`; after a new booking is saved, `ecran_creer_reservation` reloads the bookings array from disk via pointer.
 
 ```mermaid
-flowchart TB
-  MAIN["main() - startup"]
-  UI["ui_lancer() - Raylib GUI"]
+flowchart TD
+  MAIN(["main() [src/main.c]<br/>load data & cleanup"])
+  UI(["ui_lancer() [src/ui.c]<br/>ncurses dashboard + menu"])
 
-  subgraph TABS["GUI Tabs (ui.c)"]
-    T1["Dashboard & Rooms"]
-    T2["Reservations & Cancel"]
-    T3["New Booking"]
-    T4["Invoices"]
-    T5["Statistics & Forecast"]
+  subgraph BROWSE["1 - Browse"]
+    S1["ecran_salles"]
+    S2["ecran_reservations"]
   end
 
-  subgraph BOOK["Booking Logic (reservation.c)"]
+  subgraph BOOK["2 - Book a room"]
+    S3["ecran_creer_reservation"]
+    PICK["choisir_salle_interactif"]
     VC["verifier_capacite"]
     VR["verifier_chevauchement_reservations"]
     VD["verifier_chevauchement_dates"]
     CT["calculer_tarif"]
     CRE["creer_reservation"]
-    ANN["annuler_reservation"]
+    S3 --> PICK
+    S3 --> VC
+    S3 --> VR --> VD
+    S3 --> CT
+    S3 --> CRE
   end
 
-  subgraph INV["Invoices (facture.c)"]
+  subgraph INV["3 - Invoices"]
+    S4["ecran_facture"]
     GF["generer_facture"]
+    PREV["afficher_apercu_facture"]
+    S4 --> GF --> PREV
   end
 
-  subgraph STATS["Stats & Forecast (stats.c)"]
-    CA["calculer_ca_salle"]
-    CM["compter_reservations_par_mois"]
-    SP["calculer_salles_populaires"]
-    ER["entrainer_regression_salle"]
-    PR["predire_ca_salle"]
+  subgraph STATS["4 - Statistics"]
+    S5["ecran_ca_salles"] --> CA["calculer_ca_salle"]
+    S6["ecran_reservations_mois"] --> CM["compter_reservations_par_mois"]
+    S7["ecran_salles_populaires"] --> SP["calculer_salles_populaires"]
   end
 
-  subgraph HELP["Shared Helpers"]
+  subgraph FC["5 - Forecast"]
+    S8["ecran_prevision_ca"] --> ER["entrainer_regression_salle"] --> PR["predire_ca_salle"]
+  end
+
+  subgraph HELP["Shared helpers [src/utils.c]"]
     RD["read_data"]
     PD["parse_date"]
     CD["comparer_dates"]
     TS["date_vers_timestamp"]
   end
 
-  subgraph FILES["Data Files"]
+  subgraph FILES["Files"]
     SJ[("salles.json")]
     RJ[("reservations.json")]
-    FT["factures/*.txt"]
+    FT[/"factures/*.txt"/]
   end
 
-  MAIN -.->|"charger_salles / charger_reservations"| RD
   MAIN --> UI
-
-  UI --> T1
-  UI --> T2
-  UI --> T3
-  UI --> T4
-  UI --> T5
-
-  T2 --> ANN
-  T2 --> GF
-
-  T3 --> PD
-  T3 --> VC
-  T3 --> VR
-  VR --> VD
-  VD --> CD
-  T3 --> CT
-  T3 --> CRE
-
-  T4 --> GF
-
-  T5 --> CA
-  T5 --> CM
-  T5 --> SP
-  T5 --> ER
-  ER --> PR
-
+  MAIN -. "startup: charger_salles / charger_reservations" .-> RD
+  UI --> S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8
+  S2 --> GF
+  CRE -. "after save: reload" .-> RD
   CT --> TS
   GF --> TS
-  CRE -.->|"reload after save"| RD
-  ANN -.->|"reload after cancel"| RD
-
+  VD --> CD
+  S3 --> PD
   RD --> SJ
   RD --> RJ
   CRE ==> RJ
-  ANN ==> RJ
   GF ==> FT
+
 ```
 
 ## Known limitations

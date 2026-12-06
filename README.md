@@ -176,7 +176,7 @@ The codebase is split into three distinct modules:
 Arrays of rooms and bookings are loaded once by `main()` and passed to `ui_lancer()`; after a new booking is saved, `ecran_creer_reservation` reloads the bookings array from disk via pointer.
 
 ```
-flowchart TB
+flowchart TD
   MAIN(["main() [src/main.c]<br/>load data & cleanup"])
   UI(["ui_lancer() [src/ui.c]<br/>ncurses dashboard + menu"])
 

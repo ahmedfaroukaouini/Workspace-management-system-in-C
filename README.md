@@ -247,7 +247,7 @@ flowchart TD
 
 ```
 
-## Security Risks and limitations
+## Security Risks ~ limitations
 
 * **Single user, single process.** There is no file locking. Each save rewrites the whole `reservations.json` and is not atomic; an interruption during a save can corrupt the file. Keep a backup.
 

@@ -1,0 +1,22 @@
+============================================================
+                    FACTURE DE RESERVATION                  
+============================================================
+Facture N°      : FAC-2026-1026
+Date d'emission : 07/12/2026
+Statut          : EN COURS
+------------------------------------------------------------
+CLIENT          : SmartGrid Consulting
+SALLE RESERVEE  : Salle Euler
+EQUIPEMENTS     : Prises électriques individuelles, Système de visioconférence, Wi-Fi haut débit, Climatisation, Écran TV connecté, Projecteur 4K
+PARTICIPANTS    : 168 personne(s)
+------------------------------------------------------------
+Debut           : 03-12-2026 a 14:00
+Fin             : 03-12-2026 a 18:00
+Duree totale    : 4.00 heure(s)
+Tarif horaire   : 185.00 DT / h
+============================================================
+Montant HT      :     740.00 DT
+TVA (18%)       :     133.20 DT
+TOTAL TTC       :     873.20 DT
+============================================================
+           Merci pour votre confiance !                     
